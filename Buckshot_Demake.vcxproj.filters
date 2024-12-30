@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Source Files\VisualElements">
+      <UniqueIdentifier>{1970a5bf-481a-4fbc-a35a-963268bff37f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\VisualElements\GraphicsRendering">
+      <UniqueIdentifier>{6c80ad12-cc65-4f24-a308-bb8b2da7457f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\VisualElements">
+      <UniqueIdentifier>{e57eb14e-548a-4f50-a6c4-fc5378572691}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\VisualElements\GraphicsRendering">
+      <UniqueIdentifier>{5c50f084-420e-4056-9e30-d4593a68fd55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Game">
+      <UniqueIdentifier>{7e64f043-10b7-4c33-97a1-0defaa485457}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Game">
+      <UniqueIdentifier>{1cfe7c03-e1d5-47d2-a998-3248d0268a38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\EventSystem">
+      <UniqueIdentifier>{5f0a6bab-409f-44fb-890a-b668cd5cfc8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\EventSystem">
+      <UniqueIdentifier>{a4a8b329-5daf-4d50-a23b-08e1b9d8118e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\VisualElements\Model">
+      <UniqueIdentifier>{b9b10d3f-cde8-4ef6-8081-5ca68db8ed50}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\VisualElements\Textures">
+      <UniqueIdentifier>{78ea664c-4a81-4387-b052-db4ce9a8d527}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\VisualElements\Model">
+      <UniqueIdentifier>{8d6c5d40-8f5a-477d-9e4c-94d99e3cf7cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\VisualElements\Textures">
+      <UniqueIdentifier>{c56e713f-dc37-4b34-aed8-8a06a48129d7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="LowLevel_Workshop_1.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelHandler.cpp">
+      <Filter>Source Files\VisualElements\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Model.cpp">
+      <Filter>Source Files\VisualElements\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Event.cpp">
+      <Filter>Source Files\EventSystem</Filter>
+    </ClCompile>
+    <ClCompile Include="EventListener.cpp">
+      <Filter>Source Files\EventSystem</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Camera.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader_m.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelHandler.h">
+      <Filter>Header Files\VisualElements\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Model.h">
+      <Filter>Header Files\VisualElements\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="EventHandler.h">
+      <Filter>Header Files\EventSystem</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="fragment.glsl" />
+    <None Include="vertex.glsl" />
+  </ItemGroup>
+</Project>
