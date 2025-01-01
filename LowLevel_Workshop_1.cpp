@@ -9,16 +9,14 @@
 
 #include <iostream>
 
-#define STB_IMAGE_IMPLEMENTATION
-#include "STB/stb_image.h"
-
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-#include "Shader.h"
+//#include "Shader.h"
 #include "Camera.h"
-#include "ModelHandler.h"
+//#include "ModelHandler.h"
+#include "ObjectHandler.h"
 
 void processInput(SDL_Window* window);
 
@@ -62,8 +60,12 @@ int main(int argc, char* args[])
 
     glEnable(GL_DEPTH_TEST);
 
-	Shader ourShader("vertex.glsl", "fragment.glsl");
-    std::shared_ptr<EngineCore::ModelHandler> modelHandler = std::make_shared<EngineCore::ModelHandler>();
+	//Shader ourShader("vertex.glsl", "fragment.glsl");
+    //std::shared_ptr<EngineCore::ModelHandler> modelHandler = std::make_shared<EngineCore::ModelHandler>();
+
+    //Shader currentShader("vertex.glsl", "fragment.glsl");
+    std::shared_ptr<EngineCore::ObjectHandler> objectHandler1 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> objectHandler2 = std::make_shared<EngineCore::ObjectHandler>();
 
     glm::vec3 cubePositions[] = {
         glm::vec3(0.0f,  0.0f,  0.0f),
@@ -78,42 +80,44 @@ int main(int argc, char* args[])
         glm::vec3(-1.3f,  1.0f, -1.5f)
     };
 
-    std::string filePath;
+    /*std::string filePath;
     filePath = "External Files/models/Shell.obj";
-    modelHandler->CreateModel(filePath);
+    modelHandler->CreateModel(filePath);*/
 
-    unsigned int texture;
-    glGenTextures(1, &texture);    
-    glBindTexture(GL_TEXTURE_2D, texture);
-    // Set the texture wrapping parameters
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    //unsigned int texture;
+    //glGenTextures(1, &texture);    
+    //glBindTexture(GL_TEXTURE_2D, texture);
+    //// Set the texture wrapping parameters
+    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_LINEAR); // Using nearest neighbour filtering as all textures are pixelart based
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    int width;
-    int height;
-    int nrChannels;
+    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_LINEAR); // Using nearest neighbour filtering as all textures are pixelart based
+    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    //int width;
+    //int height;
+    //int nrChannels;
+    //
+    //unsigned char* data = stbi_load("External Files/textures/BoxUV_Blank.png", &width, &height, &nrChannels, 0);
+    //if (data)
+    //{
+    //    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
+    //    glGenerateMipmap(GL_TEXTURE_2D);
+    //}
+    //else
+    //{
+    //    std::cout << "Failed to load texture" << std::endl;
+    //}
+    //std::cout << "Width " << width << ", Height " << height << ", and depth " << nrChannels << ", of image" << std::endl;
+
+    //stbi_image_free(data);
     
-    unsigned char* data = stbi_load("External Files/textures/BoxUV_Blank.png", &width, &height, &nrChannels, 0);
-    if (data)
-    {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-    {
-        std::cout << "Failed to load texture" << std::endl;
-    }
-    std::cout << "Width " << width << ", Height " << height << ", and depth " << nrChannels << ", of image" << std::endl;
-
-    stbi_image_free(data);
-    
 
     
-    ourShader.use();
+    //ourShader.use();
     // Initial binding of shader sampler and texture var
-    ourShader.setInt("texture", 0);
+    //ourShader.setInt("texture", 0);
+    objectHandler1->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(1.0f, 1.0f, 1.0f));
+    objectHandler2->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(-1.3f, 1.0f, -1.5f));
     // ourShader.setInt("texture2", 1); // Only used for multiple textures on one object
 
     bool quit = false;
@@ -175,42 +179,47 @@ int main(int argc, char* args[])
 
         // Bind textures to texture units
         //glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, texture);
+        //glBindTexture(GL_TEXTURE_2D, texture);
 
-        ourShader.use();
+        //ourShader.use();
 
         // Primarily handles camera FOV and scene depth
         glm::mat4 projection = glm::perspective(glm::radians(camera.Zoom), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
-        ourShader.setMat4("projection", projection);
+        //ourShader.setMat4("projection", projection);
 
         // Handles the camera location along with it's movement/position around the scene
         glm::mat4 view = camera.GetViewMatrix();
-        ourShader.setMat4("view", view);
+        //ourShader.setMat4("view", view);
 
         // Lock is used to prevent the value of the weak pointer from changing whilst in use. 
-        unsigned int modelID = modelHandler->GetModel(0).lock()->getModelID();
+        //unsigned int modelID = modelHandler->GetModel(0).lock()->getModelID();
         /*glBindVertexArray(modelID);*/
         /*for (unsigned int i = 0; i < 10; i++)
         {*/
-            glm::mat4 model = glm::mat4(1.0f);
+            //glm::mat4 model = glm::mat4(1.0f);
             // Move the model to the position of the coordinates given further up
             /*model = glm::translate(model, cubePositions[i]);*/
-            model = glm::translate(model, cubePositions[0]);
+            //model = glm::translate(model, cubePositions[0]);
             // Rotate each successive model by 20f times the number of loops
             /*float angle = 20.0f * i;*/
-            float angle = 20.0f * 0;
-            model = glm::rotate(model, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
+            //float angle = 20.0f * 0;
+           // model = glm::rotate(model, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
             // Send the tweaked model values to the shader
-            ourShader.setMat4("model", model);
+            //ourShader.setMat4("model", model);
+        objectHandler1->RenderObject(projection, view);
 
-            glBindVertexArray(modelID);
+        //objectHandler2->MoveObject(cubePositions[1]);
+        objectHandler2->RenderObject(projection, view);
+
+            //glBindVertexArray(modelID);
             // Draw triangles, starting at position 0 with 36 vertices
-            glDrawArrays(GL_TRIANGLES, 0, 36);
+            //glDrawArrays(GL_TRIANGLES, 0, 36);
        /* }*/
 
 
         // Swap the preexisting buffer to the one just drawn
         SDL_GL_SwapWindow(window);
+        
 
     }
 

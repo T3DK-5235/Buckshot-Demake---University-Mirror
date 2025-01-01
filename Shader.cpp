@@ -77,14 +77,9 @@
 
     void Shader::Render(unsigned int modelID, int textureID)
     {
-        //glUseProgram(ID);
         glBindVertexArray(modelID);
 
-
-        //glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, textureID);
 
         glDrawArrays(GL_TRIANGLES, 0, 36);
-
-        //glUseProgram(0);
     }

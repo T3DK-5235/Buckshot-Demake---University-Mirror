@@ -1,6 +1,8 @@
 
 
 #include "Texture.h"
+#define STB_IMAGE_IMPLEMENTATION
+#include "STB/stb_image.h"
 
 namespace EngineCore
 {
@@ -15,7 +17,7 @@ namespace EngineCore
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_LINEAR); // Using nearest neighbour filtering as all textures are pixelart based
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
-        data = stbi_load("External Files/textures/BoxUV_Blank.png", &width, &height, &nrChannels, 0);
+        data = stbi_load(filePath.c_str(), &width, &height, &nrChannels, 0);
         if (data)
         {
             glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);

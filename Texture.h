@@ -1,9 +1,5 @@
 #pragma once
 
-
-#define STB_IMAGE_IMPLEMENTATION
-#include "STB/stb_image.h"
-
 #include <SDL/SDL.h>
 #include <iostream>
 #include <GL/glew.h>

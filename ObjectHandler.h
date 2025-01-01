@@ -15,13 +15,18 @@ namespace EngineCore
 	class ObjectHandler
 	{
 		std::shared_ptr<Model> localModel;
-		std::shared_ptr<Texture> localTexture;
+		glm::mat4 model;
+
+		unsigned int modelID;
+		int textureID;
 
 	public:
 		ObjectHandler();
 		~ObjectHandler();
 
-		void CreateObject(std::string texture_FilePath, std::string model_FilePath);
+		void CreateObject(std::string texture_FilePath, std::string model_FilePath, glm::vec3 startPos);
+
+		void MoveObject(glm::vec3 pos);
 
 		void RenderObject(glm::mat4 projection, glm::mat4 view);
 

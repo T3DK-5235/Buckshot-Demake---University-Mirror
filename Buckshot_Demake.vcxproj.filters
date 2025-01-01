@@ -40,9 +40,6 @@
     <Filter Include="Source Files\VisualElements\Model">
       <UniqueIdentifier>{b9b10d3f-cde8-4ef6-8081-5ca68db8ed50}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\VisualElements\Textures">
-      <UniqueIdentifier>{78ea664c-4a81-4387-b052-db4ce9a8d527}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Header Files\VisualElements\Model">
       <UniqueIdentifier>{8d6c5d40-8f5a-477d-9e4c-94d99e3cf7cc}</UniqueIdentifier>
     </Filter>
@@ -84,11 +81,11 @@
     <ClCompile Include="Shader.cpp">
       <Filter>Source Files\VisualElements\GraphicsRendering</Filter>
     </ClCompile>
-    <ClCompile Include="ObjectHandler.cpp">
-      <Filter>Source Files\VisualElements\Object</Filter>
-    </ClCompile>
     <ClCompile Include="Texture.cpp">
       <Filter>Source Files\VisualElements\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectHandler.cpp">
+      <Filter>Source Files\VisualElements\Object</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
