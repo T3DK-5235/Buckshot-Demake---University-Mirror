@@ -69,3 +69,22 @@
     {
         glUseProgram(ID);
     }   
+
+    //void Shader::bind(glm::mat4 projection, glm::mat4 view, glm::mat4 model)
+    //{
+
+    //}
+
+    void Shader::Render(unsigned int modelID, int textureID)
+    {
+        //glUseProgram(ID);
+        glBindVertexArray(modelID);
+
+
+        //glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, textureID);
+
+        glDrawArrays(GL_TRIANGLES, 0, 36);
+
+        //glUseProgram(0);
+    }

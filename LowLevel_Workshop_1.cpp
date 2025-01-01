@@ -1,7 +1,6 @@
 // GAM703 SDL Workshop
 
 #include <SDL/SDL.h>
-#include <iostream>
 #include <GL/glew.h>
 
 #include <vector>
@@ -83,9 +82,9 @@ int main(int argc, char* args[])
     filePath = "External Files/models/Shell.obj";
     modelHandler->CreateModel(filePath);
 
-    unsigned int texture1;
-    glGenTextures(1, &texture1);    
-    glBindTexture(GL_TEXTURE_2D, texture1);
+    unsigned int texture;
+    glGenTextures(1, &texture);    
+    glBindTexture(GL_TEXTURE_2D, texture);
     // Set the texture wrapping parameters
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
@@ -114,7 +113,7 @@ int main(int argc, char* args[])
     
     ourShader.use();
     // Initial binding of shader sampler and texture var
-    ourShader.setInt("texture1", 0);
+    ourShader.setInt("texture", 0);
     // ourShader.setInt("texture2", 1); // Only used for multiple textures on one object
 
     bool quit = false;
@@ -175,8 +174,8 @@ int main(int argc, char* args[])
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         // Bind textures to texture units
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, texture1);
+        //glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, texture);
 
         ourShader.use();
 
@@ -190,21 +189,25 @@ int main(int argc, char* args[])
 
         // Lock is used to prevent the value of the weak pointer from changing whilst in use. 
         unsigned int modelID = modelHandler->GetModel(0).lock()->getModelID();
-        glBindVertexArray(modelID);   
-        for (unsigned int i = 0; i < 10; i++)
-        {
+        /*glBindVertexArray(modelID);*/
+        /*for (unsigned int i = 0; i < 10; i++)
+        {*/
             glm::mat4 model = glm::mat4(1.0f);
             // Move the model to the position of the coordinates given further up
-            model = glm::translate(model, cubePositions[i]);
+            /*model = glm::translate(model, cubePositions[i]);*/
+            model = glm::translate(model, cubePositions[0]);
             // Rotate each successive model by 20f times the number of loops
-            float angle = 20.0f * i;
+            /*float angle = 20.0f * i;*/
+            float angle = 20.0f * 0;
             model = glm::rotate(model, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
             // Send the tweaked model values to the shader
             ourShader.setMat4("model", model);
 
+            glBindVertexArray(modelID);
             // Draw triangles, starting at position 0 with 36 vertices
             glDrawArrays(GL_TRIANGLES, 0, 36);
-        }
+       /* }*/
+
 
         // Swap the preexisting buffer to the one just drawn
         SDL_GL_SwapWindow(window);

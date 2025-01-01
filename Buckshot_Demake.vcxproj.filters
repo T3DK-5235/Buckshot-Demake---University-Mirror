@@ -49,6 +49,18 @@
     <Filter Include="Header Files\VisualElements\Textures">
       <UniqueIdentifier>{c56e713f-dc37-4b34-aed8-8a06a48129d7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\VisualElements\Object">
+      <UniqueIdentifier>{9f3020fe-9e3d-4012-bfe1-c32b110677f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\VisualElements\Object">
+      <UniqueIdentifier>{ed91ab3d-7974-41d2-9879-5597b2aa8804}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\VisualElements\Texture">
+      <UniqueIdentifier>{b3dd3b5a-342a-43fc-98e3-42435372adde}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\VisualElements\Texture">
+      <UniqueIdentifier>{b4d6851a-d1dc-47be-81b3-6eeeae4e4b24}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="LowLevel_Workshop_1.cpp">
@@ -72,6 +84,12 @@
     <ClCompile Include="Shader.cpp">
       <Filter>Source Files\VisualElements\GraphicsRendering</Filter>
     </ClCompile>
+    <ClCompile Include="ObjectHandler.cpp">
+      <Filter>Source Files\VisualElements\Object</Filter>
+    </ClCompile>
+    <ClCompile Include="Texture.cpp">
+      <Filter>Source Files\VisualElements\Texture</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ModelHandler.h">
@@ -88,6 +106,12 @@
     </ClInclude>
     <ClInclude Include="Shader.h">
       <Filter>Header Files\VisualElements\GraphicsRendering</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectHandler.h">
+      <Filter>Header Files\VisualElements\Object</Filter>
+    </ClInclude>
+    <ClInclude Include="Texture.h">
+      <Filter>Header Files\VisualElements\Texture</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
