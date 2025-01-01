@@ -20,7 +20,7 @@
 
 void processInput(SDL_Window* window);
 
-const unsigned int SCR_WIDTH = 700;
+const unsigned int SCR_WIDTH = 900;
 const unsigned int SCR_HEIGHT = 700;
 
 Camera camera(glm::vec3(0.0f, 0.0f, 3.0f));
@@ -56,7 +56,7 @@ int main(int argc, char* args[])
     SDL_GL_MakeCurrent(window, context);
 
     glewInit();
-    glViewport(0, 0, 700, 700);
+    glViewport(0, 0, 900, 700);
 
     glEnable(GL_DEPTH_TEST);
 
@@ -208,7 +208,8 @@ int main(int argc, char* args[])
             //ourShader.setMat4("model", model);
         objectHandler1->RenderObject(projection, view);
 
-        //objectHandler2->MoveObject(cubePositions[1]);
+        glm::vec3 newPos = glm::vec3(1.0f, 1.0f, 8.0f);
+        objectHandler2->MoveObject(newPos);
         objectHandler2->RenderObject(projection, view);
 
             //glBindVertexArray(modelID);

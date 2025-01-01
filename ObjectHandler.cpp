@@ -26,10 +26,13 @@ namespace EngineCore
 		model = glm::translate(model, startPos);
 	}
 
-	void ObjectHandler::MoveObject(glm::vec3 pos)
+	void ObjectHandler::MoveObject(glm::vec3 newPos)
 	{
 		//model = glm::translate(model, pos);
 		// Input wanted coords, stop if wanted coords = current coords? Unsure how to stop moving :(
+		model = glm::mat4(1.0f);
+		model = glm::translate(model, newPos);
+		
 	}
 
 	void ObjectHandler::RenderObject(glm::mat4 projection, glm::mat4 view)
@@ -50,9 +53,9 @@ namespace EngineCore
 		/*glm::mat4 model = glm::mat4(1.0f);*/
 		// Move the model to the position of the coordinates given further up
 		//glm::vec3 pos = glm::vec3(-1.3f, 1.0f, -1.5f);
-		//model = glm::translate(model, pos);
+
 		// Rotate each successive model by 20f times the number of loops
-		float angle = 1.0f * 2;
+		float angle = 1.0f * 0;
 		model = glm::rotate(model, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
 		// Send the tweaked model values to the shader
 		currentShader.setMat4("model", model);
@@ -60,7 +63,7 @@ namespace EngineCore
 
 		currentShader.use();
 
-		std::cout << "texture ID used " << textureID << std::endl;
+		//std::cout << "texture ID used " << textureID << std::endl;
 		currentShader.Render(modelID, textureID);
 		glUseProgram(0);
 		
