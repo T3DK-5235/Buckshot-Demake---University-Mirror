@@ -66,6 +66,13 @@ int main(int argc, char* args[])
     //Shader currentShader("vertex.glsl", "fragment.glsl");
     std::shared_ptr<EngineCore::ObjectHandler> objectHandler1 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> objectHandler2 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> objectHandler3 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> objectHandler4 = std::make_shared<EngineCore::ObjectHandler>();
+
+
+    std::shared_ptr<EngineCore::ObjectHandler> compassObj1 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> compassObj2 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> compassObj3 = std::make_shared<EngineCore::ObjectHandler>();
 
     glm::vec3 cubePositions[] = {
         glm::vec3(0.0f,  0.0f,  0.0f),
@@ -116,8 +123,18 @@ int main(int argc, char* args[])
     //ourShader.use();
     // Initial binding of shader sampler and texture var
     //ourShader.setInt("texture", 0);
+
+    // Create object with a texture string file path, an object string file path, starting position and starting rotation
+    // Camera is facing -z, with +x on the right                                                                        //Right, Up, Forward
     objectHandler1->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(1.0f, 1.0f, 1.0f));
     objectHandler2->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(-1.3f, 1.0f, -1.5f));
+    objectHandler3->CreateObject("External Files/textures/BoxUV_Table.png", "External Files/models/BuckshotDemake_Table2.obj", glm::vec3(0.0f, -3.0f, -8.0f));
+    objectHandler4->CreateObject("External Files/textures/BoxUV_ShellStorage.png", "External Files/models/BuckshotDemake_ShellStorage.obj", glm::vec3(0.38f, -1.15f, -6.8f));
+    
+    // Used to orient myself whilst testing 
+    compassObj1->CreateObject("External Files/textures/DirectionTest_Centre.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, 0.0f));
+    compassObj2->CreateObject("External Files/textures/DirectionTest_North.png", "External Files/models/CompassBlock.obj", glm::vec3(1.0f, 0.0f, 0.0f));
+    compassObj3->CreateObject("External Files/textures/DirectionTest_East.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, -1.0f));
     // ourShader.setInt("texture2", 1); // Only used for multiple textures on one object
 
     bool quit = false;
@@ -141,7 +158,7 @@ int main(int argc, char* args[])
         if (keystate[SDL_SCANCODE_D]) { camera.ProcessKeyboard(RIGHT, deltaTime); }
 
         SDL_Event e;
-        
+
         while (SDL_PollEvent(&e))
         {
             if (e.type == SDL_QUIT)
@@ -164,7 +181,7 @@ int main(int argc, char* args[])
 
                 float xoffset = xpos - lastX;
                 // Y offset is reversed as y-coordinates start at the bottom
-                float yoffset = lastY - ypos; 
+                float yoffset = lastY - ypos;
 
                 lastX = xpos;
                 lastY = ypos;
@@ -173,8 +190,8 @@ int main(int argc, char* args[])
                 camera.ProcessMouseMovement(xpos, ypos, deltaTime);
             }
         }
-        
-        glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         // Bind textures to texture units
@@ -196,31 +213,33 @@ int main(int argc, char* args[])
         /*glBindVertexArray(modelID);*/
         /*for (unsigned int i = 0; i < 10; i++)
         {*/
-            //glm::mat4 model = glm::mat4(1.0f);
-            // Move the model to the position of the coordinates given further up
-            /*model = glm::translate(model, cubePositions[i]);*/
-            //model = glm::translate(model, cubePositions[0]);
-            // Rotate each successive model by 20f times the number of loops
-            /*float angle = 20.0f * i;*/
-            //float angle = 20.0f * 0;
-           // model = glm::rotate(model, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
-            // Send the tweaked model values to the shader
-            //ourShader.setMat4("model", model);
+        //glm::mat4 model = glm::mat4(1.0f);
+        // Move the model to the position of the coordinates given further up
+        /*model = glm::translate(model, cubePositions[i]);*/
+        //model = glm::translate(model, cubePositions[0]);
+        // Rotate each successive model by 20f times the number of loops
+        /*float angle = 20.0f * i;*/
+        //float angle = 20.0f * 0;
+        // model = glm::rotate(model, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
+        // Send the tweaked model values to the shader
+        //ourShader.setMat4("model", model);
         objectHandler1->RenderObject(projection, view);
 
         glm::vec3 newPos = glm::vec3(1.0f, 1.0f, 8.0f);
         objectHandler2->MoveObject(newPos);
         objectHandler2->RenderObject(projection, view);
 
-            //glBindVertexArray(modelID);
-            // Draw triangles, starting at position 0 with 36 vertices
-            //glDrawArrays(GL_TRIANGLES, 0, 36);
-       /* }*/
+        objectHandler3->RenderObject(projection, view);
 
+        objectHandler4->RenderObject(projection, view);
+
+        compassObj1->RenderObject(projection, view);
+        compassObj2->RenderObject(projection, view);
+        compassObj3->RenderObject(projection, view);
 
         // Swap the preexisting buffer to the one just drawn
         SDL_GL_SwapWindow(window);
-        
+
 
     }
 

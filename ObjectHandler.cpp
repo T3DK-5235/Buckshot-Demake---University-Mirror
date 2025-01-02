@@ -31,6 +31,8 @@ namespace EngineCore
 		//model = glm::translate(model, pos);
 		// Input wanted coords, stop if wanted coords = current coords? Unsure how to stop moving :(
 		model = glm::mat4(1.0f);
+		//newPos.x = 1.0f;
+		// Pass in absolute coordinates (Not relative to existing position) for movement to that position
 		model = glm::translate(model, newPos);
 		
 	}
