@@ -1,16 +1,28 @@
 #pragma once
-namespace Game
+#include <vector>
+#include <memory>
+
+//Is needed so I can send pointers over from engine core to allow game object movement
+#include "ObjectHandler.h"
+
+namespace GameCore
 {
 	class GameManager
 	{
-		// private:
+		std::vector<int> loadedShells;
+
+		const int SHELL_MAX = 2;
+		const int SHELL_MIN = 5;
+
 	public:
-		// C++ version of abtract classes.
-		GameManager();
+		GameManager(std::weak_ptr<EngineCore::ObjectHandler> gameObjects[]);
+
 		~GameManager();
 
-		// Use player health to adjust choice so AI doesn't always go for the kill
-		// Allows players a potential come back
-		void InitializeGameLoop();
+		void InitRound();
+
+		void HandlePlayerTurn();
+
+		int GenerateRandomNumber(int rangeMax, int rangeMin);
 	};
 }

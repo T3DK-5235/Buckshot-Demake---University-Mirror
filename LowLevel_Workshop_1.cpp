@@ -17,6 +17,7 @@
 #include "Camera.h"
 //#include "ModelHandler.h"
 #include "ObjectHandler.h"
+#include "GameManager.h"
 
 void processInput(SDL_Window* window);
 
@@ -69,6 +70,8 @@ int main(int argc, char* args[])
     std::shared_ptr<EngineCore::ObjectHandler> objectHandler3 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> objectHandler4 = std::make_shared<EngineCore::ObjectHandler>();
 
+    // I know exactly how many objects are needed in the array, so it isn't worth making a vector.
+    std::weak_ptr<EngineCore::ObjectHandler> gameObjects[5] = { objectHandler1 , objectHandler2 , objectHandler3 , objectHandler4 };
 
     std::shared_ptr<EngineCore::ObjectHandler> compassObj1 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> compassObj2 = std::make_shared<EngineCore::ObjectHandler>();
@@ -126,8 +129,8 @@ int main(int argc, char* args[])
 
     // Create object with a texture string file path, an object string file path, starting position and starting rotation
     // Camera is facing -z, with +x on the right                                                                        //Right, Up, Forward
-    objectHandler1->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(1.0f, 1.0f, 1.0f));
-    objectHandler2->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(-1.3f, 1.0f, -1.5f));
+    objectHandler1->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(0.82f, -2.10f, -6.3f));
+    objectHandler2->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(0.82f, -1.10f, -6.3f));
     objectHandler3->CreateObject("External Files/textures/BoxUV_Table.png", "External Files/models/BuckshotDemake_Table2.obj", glm::vec3(0.0f, -3.0f, -8.0f));
     objectHandler4->CreateObject("External Files/textures/BoxUV_ShellStorage.png", "External Files/models/BuckshotDemake_ShellStorage.obj", glm::vec3(0.38f, -1.15f, -6.8f));
     
@@ -136,6 +139,9 @@ int main(int argc, char* args[])
     compassObj2->CreateObject("External Files/textures/DirectionTest_North.png", "External Files/models/CompassBlock.obj", glm::vec3(1.0f, 0.0f, 0.0f));
     compassObj3->CreateObject("External Files/textures/DirectionTest_East.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, -1.0f));
     // ourShader.setInt("texture2", 1); // Only used for multiple textures on one object
+
+    // Creates the gamemanager class then passes the weak pointers to it, this way it can change positions of objects for this (EngineCore) class to respond to
+    std::shared_ptr<GameCore::GameManager> GameManager = std::make_shared<GameCore::GameManager>(gameObjects);
 
     bool quit = false;
     float currentFrame = SDL_GetPerformanceCounter();
@@ -166,6 +172,11 @@ int main(int argc, char* args[])
                 quit = true;
             }
 
+            if (e.type == SDL_SCANCODE_SPACE)
+            {
+
+            }
+
             if (e.type == SDL_MOUSEMOTION)
             {
                 // Allows smooth camera motion when moving the mouse around the scene
@@ -188,6 +199,19 @@ int main(int argc, char* args[])
 
                 std::cout << "xpos: " << xpos << "    and ypos:  " << ypos << std::endl;
                 camera.ProcessMouseMovement(xpos, ypos, deltaTime);
+            }
+
+            if (e.type == SDL_MOUSEBUTTONDOWN)
+            {
+                // Mouse clicks are all under e.button, so have to button.button to get the specific mouse button clicked.
+                if (e.button.button == SDL_BUTTON_LEFT)
+                {
+                    
+                }
+                if (e.button.button == SDL_BUTTON_RIGHT)
+                {
+
+                }
             }
         }
 
@@ -225,8 +249,9 @@ int main(int argc, char* args[])
         //ourShader.setMat4("model", model);
         objectHandler1->RenderObject(projection, view);
 
-        glm::vec3 newPos = glm::vec3(1.0f, 1.0f, 8.0f);
-        objectHandler2->MoveObject(newPos);
+        /*glm::vec3 newPos = glm::vec3(1.0f, 1.0f, 8.0f);
+        objectHandler2->MoveObject(newPos);*/
+        objectHandler2->RotateObject(180.0f, 'y');
         objectHandler2->RenderObject(projection, view);
 
         objectHandler3->RenderObject(projection, view);

@@ -13,6 +13,8 @@ namespace EngineCore
 	//Not in header due to issues with linker trying to define stbi multiple times if it is.
 	std::shared_ptr<Texture> localTexture;
 
+	float previousRotation = 0.0f;
+
 	void ObjectHandler::CreateObject(std::string texture_FilePath, std::string model_FilePath, glm::vec3 startPos)
 	{
 		localModel = std::make_shared<Model>(model_FilePath);
@@ -35,6 +37,31 @@ namespace EngineCore
 		// Pass in absolute coordinates (Not relative to existing position) for movement to that position
 		model = glm::translate(model, newPos);
 		
+	}
+
+	void ObjectHandler::RotateObject(float newAngle, char rotationAxis)
+	{
+		glm::vec3 vec3RotationAxis = glm::vec3(0.0f, 0.0f, 0.0f);
+		
+		switch (rotationAxis)
+		{
+		case 'x':
+			vec3RotationAxis = glm::vec3(1.0f, 0.0f, 0.0f);
+			break;
+		case 'y':
+			vec3RotationAxis = glm::vec3(0.0f, 1.0f, 0.0f);
+			break;
+		case 'z':
+			vec3RotationAxis = glm::vec3(0.0f, 0.0f, 1.0f);
+			break;
+		}
+
+		// No reason to rotate the same amount as before immediately
+		// This prevents constant rotation every frame
+		if (newAngle != previousRotation) {
+			model = glm::rotate(model, glm::radians(newAngle), vec3RotationAxis);
+			previousRotation = newAngle;
+		}
 	}
 
 	void ObjectHandler::RenderObject(glm::mat4 projection, glm::mat4 view)

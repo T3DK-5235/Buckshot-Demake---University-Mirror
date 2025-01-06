@@ -28,6 +28,8 @@ namespace EngineCore
 
 		void MoveObject(glm::vec3 pos);
 
+		void RotateObject(float newAngle, char rotationAxis);
+
 		void RenderObject(glm::mat4 projection, glm::mat4 view);
 
 	};

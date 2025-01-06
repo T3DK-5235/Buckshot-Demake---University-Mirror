@@ -58,6 +58,9 @@
     <Filter Include="Header Files\VisualElements\Texture">
       <UniqueIdentifier>{b4d6851a-d1dc-47be-81b3-6eeeae4e4b24}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\BuckshotDemake">
+      <UniqueIdentifier>{e100cea8-8ef1-40a6-ab08-6504f2c5790d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="LowLevel_Workshop_1.cpp">
@@ -87,6 +90,9 @@
     <ClCompile Include="ObjectHandler.cpp">
       <Filter>Source Files\VisualElements\Object</Filter>
     </ClCompile>
+    <ClCompile Include="GameManager.cpp">
+      <Filter>Source Files\BuckshotDemake</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ModelHandler.h">
@@ -109,6 +115,9 @@
     </ClInclude>
     <ClInclude Include="Texture.h">
       <Filter>Header Files\VisualElements\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="GameManager.h">
+      <Filter>Header Files\Game</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
