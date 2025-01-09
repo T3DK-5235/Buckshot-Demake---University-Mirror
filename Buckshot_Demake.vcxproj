@@ -153,6 +153,10 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="fragment.glsl" />
+    <None Include="lighting_fs.glsl" />
+    <None Include="lighting_vs.glsl" />
+    <None Include="lightsource_fs.glsl" />
+    <None Include="lightsource_vs.glsl" />
     <None Include="vertex.glsl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

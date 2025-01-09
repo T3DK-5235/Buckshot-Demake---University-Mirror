@@ -1,8 +1,7 @@
 #include "Camera.h"
 
-// An abstract camera class that processes input and calculates the corresponding Euler Angles, Vectors and Matrices for use in OpenGL
-
-    // constructor with vectors
+namespace EngineCore 
+{
 
     // returns the view matrix calculated using Euler Angles and the LookAt Matrix
     glm::mat4 Camera::GetViewMatrix()
@@ -30,10 +29,8 @@
     {
         GLboolean constrainPitch = true;
 
-        yoffset *= -1;
-
         xoffset *= MouseSensitivity;
-        yoffset *= MouseSensitivity;
+        yoffset *= (MouseSensitivity * -1);
 
         Yaw += xoffset;
         Pitch += yoffset;
@@ -41,35 +38,35 @@
         // Makes sure that when pitch is out of bounds, screen doesn't get flipped
         if (constrainPitch)
         {
-            if (Pitch > 89.0f)
-                Pitch = 89.0f;
-            if (Pitch < -89.0f)
-                Pitch = -89.0f;
+            if (Pitch > 89.0f) { Pitch = 89.0f; }
+            if (Pitch < -89.0f) { Pitch = -89.0f; }
         }
 
-        // Update Front, Right and Up Vectors
+        // Update front, right and upwards vectors
         updateCameraVectors();
     }
 
+    // Currently unused due to perspective based object positioning being ruined if it is.
     void Camera::ProcessMouseScroll(float yoffset)
     {
         Zoom -= (float)yoffset;
-        if (Zoom < 1.0f)
-            Zoom = 1.0f;
-        if (Zoom > 45.0f)
-            Zoom = 45.0f;
+        if (Zoom < 1.0f) { Zoom = 1.0f; }
+        if (Zoom > 45.0f) { Zoom = 45.0f; }
     }
 
     // calculates the front vector from the Camera's (updated) Euler Angles
     void Camera::updateCameraVectors()
     {
-        // calculate the new Front vector
+        // Calculate the new front vector
         glm::vec3 front;
+
         front.x = cos(glm::radians(Yaw)) * cos(glm::radians(Pitch));
         front.y = sin(glm::radians(Pitch));
         front.z = sin(glm::radians(Yaw)) * cos(glm::radians(Pitch));
         Front = glm::normalize(front);
-        // also re-calculate the Right and Up vector
+
+        // Use the new front vector
         Right = glm::normalize(glm::cross(Front, WorldUp));  // normalize the vectors, because their length gets closer to 0 the more you look up or down which results in slower movement.
         Up = glm::normalize(glm::cross(Right, Front));
     }
+}

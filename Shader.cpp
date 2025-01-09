@@ -1,7 +1,7 @@
 #include "Shader.h"
 
-
-
+namespace EngineCore
+{
     Shader::Shader(const char* vertexPath, const char* fragmentPath)
     {
 
@@ -35,7 +35,6 @@
         const char* vShaderCode = vertexCode.c_str();
         const char* fShaderCode = fragmentCode.c_str();
 
-
         // Shader compilation
         unsigned int vertex;
         unsigned int fragment;
@@ -59,21 +58,17 @@
         glLinkProgram(ID);
         checkCompileErrors(ID, "PROGRAM");
 
-        // Delete the shaders as they're linked into our program now and no longer necessary
+        // Delete the shaders as they're now linked into the program
         glDeleteShader(vertex);
         glDeleteShader(fragment);
 
     }
+
     // Run the shader by passing in the ID from above
     void Shader::use() const
     {
         glUseProgram(ID);
-    }   
-
-    //void Shader::bind(glm::mat4 projection, glm::mat4 view, glm::mat4 model)
-    //{
-
-    //}
+    }
 
     void Shader::Render(unsigned int modelID, int textureID)
     {
@@ -83,3 +78,4 @@
 
         glDrawArrays(GL_TRIANGLES, 0, 36);
     }
+}

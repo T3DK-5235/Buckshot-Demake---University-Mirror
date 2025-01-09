@@ -99,5 +99,9 @@
   <ItemGroup>
     <None Include="fragment.glsl" />
     <None Include="vertex.glsl" />
+    <None Include="lighting_vs.glsl" />
+    <None Include="lighting_fs.glsl" />
+    <None Include="lightsource_vs.glsl" />
+    <None Include="lightsource_fs.glsl" />
   </ItemGroup>
 </Project>
