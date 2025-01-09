@@ -1,1 +1,0 @@
-// Every component is a resource. Entities, textures etc

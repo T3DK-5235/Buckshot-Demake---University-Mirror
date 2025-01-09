@@ -1,4 +1,9 @@
 
+#define _CRTDBG_MAP_ALLOC
+#include <stdlib.h>
+#include <crtdbg.h>
+
+
 #include "Model.h"
 
 namespace EngineCore
@@ -9,5 +14,7 @@ namespace EngineCore
 		modelID = objLoadModel(filePath, vertices);
 
 	}
+
+
 	// Getter is in the header as an inline function declaration
 }

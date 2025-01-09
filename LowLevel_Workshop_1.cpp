@@ -1,10 +1,21 @@
-// GAM703 SDL Workshop
+
+
+#define _CRTDBG_MAP_ALLOC
+#include <stdlib.h>
+#include <crtdbg.h>
+//#ifdef _DEBUG
+//#ifndef DBG_NEW
+//#define DBG_NEW new ( _NORMAL_BLOCK , __FILE__ , __LINE__ )
+//#define new DBG_NEW
+//#endif
+//#endif  // _DEBUG
 
 #include <SDL/SDL.h>
 #include <GL/glew.h>
 
 #include <vector>
 #include <memory>
+#include <array>
 #include <windows.h>
 
 #include <iostream>
@@ -13,9 +24,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-//#include "Shader.h"
 #include "Camera.h"
-//#include "ModelHandler.h"
 #include "ObjectHandler.h"
 #include "GameManager.h"
 
@@ -34,6 +43,8 @@ float lastFrame = 0.0f;
 
 int main(int argc, char* args[])
 {
+  
+
 	// Initialise SDL
 	if (SDL_Init(SDL_INIT_VIDEO) < 0)
 	{
@@ -61,90 +72,70 @@ int main(int argc, char* args[])
 
     glEnable(GL_DEPTH_TEST);
 
-	//Shader ourShader("vertex.glsl", "fragment.glsl");
-    //std::shared_ptr<EngineCore::ModelHandler> modelHandler = std::make_shared<EngineCore::ModelHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> BlankShell1 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> BlankShell2 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> BlankShell3 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> BlankShell4 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> BlankShell5 = std::make_shared<EngineCore::ObjectHandler>();
 
-    //Shader currentShader("vertex.glsl", "fragment.glsl");
-    std::shared_ptr<EngineCore::ObjectHandler> objectHandler1 = std::make_shared<EngineCore::ObjectHandler>();
-    std::shared_ptr<EngineCore::ObjectHandler> objectHandler2 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> LiveShell1 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> LiveShell2 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> LiveShell3 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> LiveShell4 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> LiveShell5 = std::make_shared<EngineCore::ObjectHandler>();
+
+    std::shared_ptr<EngineCore::ObjectHandler> EnemyMask = std::make_shared<EngineCore::ObjectHandler>();
+
+    std::shared_ptr<EngineCore::ObjectHandler> Shotgun1 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> Shotgun2 = std::make_shared<EngineCore::ObjectHandler>();
+
     std::shared_ptr<EngineCore::ObjectHandler> objectHandler3 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> objectHandler4 = std::make_shared<EngineCore::ObjectHandler>();
 
-    // I know exactly how many objects are needed in the array, so it isn't worth making a vector.
-    std::weak_ptr<EngineCore::ObjectHandler> gameObjects[5] = { objectHandler1 , objectHandler2 , objectHandler3 , objectHandler4 };
+    //Array used as this will not change size during runtime
+    std::array<std::weak_ptr<EngineCore::ObjectHandler>, 15> gameObjects = { LiveShell1, LiveShell2, LiveShell3, LiveShell4, LiveShell5,
+                                                                             BlankShell1, BlankShell2, BlankShell3, BlankShell4, BlankShell5,
+                                                                             objectHandler3, objectHandler4, EnemyMask, Shotgun1, Shotgun2 };
+
 
     std::shared_ptr<EngineCore::ObjectHandler> compassObj1 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> compassObj2 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> compassObj3 = std::make_shared<EngineCore::ObjectHandler>();
 
-    glm::vec3 cubePositions[] = {
-        glm::vec3(0.0f,  0.0f,  0.0f),
-        glm::vec3(2.0f,  5.0f, -15.0f),
-        glm::vec3(-1.5f, -2.2f, -2.5f),
-        glm::vec3(-3.8f, -2.0f, -12.3f),
-        glm::vec3(2.4f, -0.4f, -3.5f),
-        glm::vec3(-1.7f,  3.0f, -7.5f),
-        glm::vec3(1.3f, -2.0f, -2.5f),
-        glm::vec3(1.5f,  2.0f, -2.5f),
-        glm::vec3(1.5f,  0.2f, -1.5f),
-        glm::vec3(-1.3f,  1.0f, -1.5f)
-    };
-
-    /*std::string filePath;
-    filePath = "External Files/models/Shell.obj";
-    modelHandler->CreateModel(filePath);*/
-
-    //unsigned int texture;
-    //glGenTextures(1, &texture);    
-    //glBindTexture(GL_TEXTURE_2D, texture);
-    //// Set the texture wrapping parameters
-    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-
-    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_LINEAR); // Using nearest neighbour filtering as all textures are pixelart based
-    //glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    //int width;
-    //int height;
-    //int nrChannels;
-    //
-    //unsigned char* data = stbi_load("External Files/textures/BoxUV_Blank.png", &width, &height, &nrChannels, 0);
-    //if (data)
-    //{
-    //    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
-    //    glGenerateMipmap(GL_TEXTURE_2D);
-    //}
-    //else
-    //{
-    //    std::cout << "Failed to load texture" << std::endl;
-    //}
-    //std::cout << "Width " << width << ", Height " << height << ", and depth " << nrChannels << ", of image" << std::endl;
-
-    //stbi_image_free(data);
-    
-
-    
-    //ourShader.use();
-    // Initial binding of shader sampler and texture var
-    //ourShader.setInt("texture", 0);
-
     // Create object with a texture string file path, an object string file path, starting position and starting rotation
     // Camera is facing -z, with +x on the right                                                                        //Right, Up, Forward
-    objectHandler1->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(0.82f, -2.10f, -6.3f));
-    objectHandler2->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(0.82f, -1.10f, -6.3f));
-    objectHandler3->CreateObject("External Files/textures/BoxUV_Table.png", "External Files/models/BuckshotDemake_Table2.obj", glm::vec3(0.0f, -3.0f, -8.0f));
-    objectHandler4->CreateObject("External Files/textures/BoxUV_ShellStorage.png", "External Files/models/BuckshotDemake_ShellStorage.obj", glm::vec3(0.38f, -1.15f, -6.8f));
+    BlankShell1->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(-0.57f, -2.10f, -2.3f));
+    BlankShell2->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(-0.2f, -2.10f, -2.3f));
+    BlankShell3->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(0.17f, -2.10f, -2.3f));
+    BlankShell4->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(0.54f, -2.10f, -2.3f));
+    BlankShell5->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(0.91f, -2.10f, -2.3f));
+
+    LiveShell1->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(-0.57f, -2.10f, -2.3f));
+    LiveShell2->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(-0.2f, -2.10f, -2.3f));
+    LiveShell3->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(0.17f, -2.10f, -2.3f));
+    LiveShell4->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(0.54f, -2.10f, -2.3f));
+    LiveShell5->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(0.91f, -2.10f, -2.3f));
+
+    EnemyMask->CreateObject("External Files/textures/BoxUV_ScaryFace.png", "External Files/models/Mask.obj", glm::vec3(-0.41f, -0.30f, -2.0f));
+
+    Shotgun1->CreateObject("External Files/textures/BoxUV_Shotgun2.png", "External Files/models/Shotgun2.obj", glm::vec3(0.0f, -2.70f, -2.0f));
+    Shotgun2->CreateObject("External Files/textures/BoxUV_Shotgun2.png", "External Files/models/Shotgun2.obj", glm::vec3(0.0f, -2.70f, 1.0f));
+
+    objectHandler3->CreateObject("External Files/textures/BoxUV_Table.png", "External Files/models/BuckshotDemake_Table2.obj", glm::vec3(-1.39f, -3.0f, -4.0f));
+    objectHandler4->CreateObject("External Files/textures/BoxUV_ShellStorage.png", "External Files/models/BuckshotDemake_ShellStorage.obj", glm::vec3(-1.01f, -1.15f, -2.8f));
     
     // Used to orient myself whilst testing 
-    compassObj1->CreateObject("External Files/textures/DirectionTest_Centre.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, 0.0f));
-    compassObj2->CreateObject("External Files/textures/DirectionTest_North.png", "External Files/models/CompassBlock.obj", glm::vec3(1.0f, 0.0f, 0.0f));
-    compassObj3->CreateObject("External Files/textures/DirectionTest_East.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, -1.0f));
-    // ourShader.setInt("texture2", 1); // Only used for multiple textures on one object
+    compassObj1->CreateObject("External Files/textures/DirectionTest_Centre.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, 4.0f));
+    compassObj2->CreateObject("External Files/textures/DirectionTest_North.png", "External Files/models/CompassBlock.obj", glm::vec3(1.0f, 0.0f, 4.0f));
+    compassObj3->CreateObject("External Files/textures/DirectionTest_East.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, 3.0f));
 
     // Creates the gamemanager class then passes the weak pointers to it, this way it can change positions of objects for this (EngineCore) class to respond to
-    std::shared_ptr<GameCore::GameManager> GameManager = std::make_shared<GameCore::GameManager>(gameObjects);
+    std::shared_ptr<GameCore::GameManager> gameManager = std::make_shared<GameCore::GameManager>(gameObjects);
 
     bool quit = false;
     float currentFrame = SDL_GetPerformanceCounter();
+
+    
 
     while (quit == false)
     {
@@ -153,15 +144,36 @@ int main(int argc, char* args[])
         lastFrame = currentFrame;
         currentFrame = SDL_GetPerformanceCounter();
         deltaTime = (float)(((currentFrame - lastFrame) * 10) / SDL_GetPerformanceFrequency());
-        //std::cout << "Delta Time: " << deltaTime << std::endl;
 
         const Uint8* keystate = SDL_GetKeyboardState(NULL);
+        //const Uint32 mousestate = SDL_GetMouseState(NULL, NULL);
 
         // Checks for keyboard input returning an input agnostic enum
         if (keystate[SDL_SCANCODE_W]) { camera.ProcessKeyboard(FORWARD, deltaTime); }
         if (keystate[SDL_SCANCODE_S]) { camera.ProcessKeyboard(BACKWARD, deltaTime); }
         if (keystate[SDL_SCANCODE_A]) { camera.ProcessKeyboard(LEFT, deltaTime); }
         if (keystate[SDL_SCANCODE_D]) { camera.ProcessKeyboard(RIGHT, deltaTime); }
+
+        if (keystate[SDL_SCANCODE_RETURN]) 
+        { 
+            // ROUND_START
+            if (gameManager->getGameState() == 1)
+            {
+                gameManager->StartRound();
+            }
+        }
+
+        if (keystate[SDL_SCANCODE_SPACE]) {
+
+            // ROUND_PLAYER_TURN
+            if (gameManager->getGameState() == 2)
+            {
+                gameManager->HandlePlayerTurn('s');
+            }
+        }
+
+        // If escape is pressed, exit the while loop and end the program
+        if (keystate[SDL_SCANCODE_ESCAPE]) { break; }
 
         SDL_Event e;
 
@@ -170,11 +182,6 @@ int main(int argc, char* args[])
             if (e.type == SDL_QUIT)
             {
                 quit = true;
-            }
-
-            if (e.type == SDL_SCANCODE_SPACE)
-            {
-
             }
 
             if (e.type == SDL_MOUSEMOTION)
@@ -197,7 +204,7 @@ int main(int argc, char* args[])
                 lastX = xpos;
                 lastY = ypos;
 
-                std::cout << "xpos: " << xpos << "    and ypos:  " << ypos << std::endl;
+                //std::cout << "xpos: " << xpos << "    and ypos:  " << ypos << std::endl;
                 camera.ProcessMouseMovement(xpos, ypos, deltaTime);
             }
 
@@ -206,11 +213,23 @@ int main(int argc, char* args[])
                 // Mouse clicks are all under e.button, so have to button.button to get the specific mouse button clicked.
                 if (e.button.button == SDL_BUTTON_LEFT)
                 {
-                    
+
+                    std::cout << "left mouse click and the current state is: " << gameManager->getGameState() << std::endl;
+
+                    // ROUND_PLAYER_TURN
+                    if (gameManager->getGameState() == 2)
+                    {
+                        gameManager->HandlePlayerTurn('l');
+                    }
                 }
                 if (e.button.button == SDL_BUTTON_RIGHT)
                 {
 
+                    // ROUND_PLAYER_TURN
+                    if (gameManager->getGameState() == 2)
+                    {
+                        gameManager->HandlePlayerTurn('r');
+                    }
                 }
             }
         }
@@ -218,46 +237,38 @@ int main(int argc, char* args[])
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        // Bind textures to texture units
-        //glActiveTexture(GL_TEXTURE0);
-        //glBindTexture(GL_TEXTURE_2D, texture);
-
-        //ourShader.use();
-
         // Primarily handles camera FOV and scene depth
         glm::mat4 projection = glm::perspective(glm::radians(camera.Zoom), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
-        //ourShader.setMat4("projection", projection);
 
         // Handles the camera location along with it's movement/position around the scene
         glm::mat4 view = camera.GetViewMatrix();
-        //ourShader.setMat4("view", view);
 
         // Lock is used to prevent the value of the weak pointer from changing whilst in use. 
-        //unsigned int modelID = modelHandler->GetModel(0).lock()->getModelID();
-        /*glBindVertexArray(modelID);*/
-        /*for (unsigned int i = 0; i < 10; i++)
-        {*/
-        //glm::mat4 model = glm::mat4(1.0f);
-        // Move the model to the position of the coordinates given further up
-        /*model = glm::translate(model, cubePositions[i]);*/
-        //model = glm::translate(model, cubePositions[0]);
-        // Rotate each successive model by 20f times the number of loops
-        /*float angle = 20.0f * i;*/
-        //float angle = 20.0f * 0;
-        // model = glm::rotate(model, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
-        // Send the tweaked model values to the shader
-        //ourShader.setMat4("model", model);
-        objectHandler1->RenderObject(projection, view);
 
-        /*glm::vec3 newPos = glm::vec3(1.0f, 1.0f, 8.0f);
-        objectHandler2->MoveObject(newPos);*/
-        objectHandler2->RotateObject(180.0f, 'y');
-        objectHandler2->RenderObject(projection, view);
+        for (int i = 0; i < gameObjects.size(); i++)
+        {
+            // If the object is a shell, it will need to be rotated 180
+            // There are 10 shells, and i starts at 0, so the last shell will be at position 9
+            if (i < 10)
+            {
+                gameObjects[i].lock()->RotateObject(180.0f, 'y');
+            }
+            else if (i == gameObjects.size() - 1)
+            {
+                //One of the shotguns (the last one in the array) needs to be rotated 180 for the players 'use'
+                gameObjects[i].lock()->RotateObject(180.0f, 'y');
+            }
+            gameObjects[i].lock()->RenderObject(projection, view);
+        }
 
         objectHandler3->RenderObject(projection, view);
 
         objectHandler4->RenderObject(projection, view);
 
+        EnemyMask->RotateObject(180.0f, 'y');
+        EnemyMask->RenderObject(projection, view);
+
+        // Blocks used for spatial direction whilst in the game testing
         compassObj1->RenderObject(projection, view);
         compassObj2->RenderObject(projection, view);
         compassObj3->RenderObject(projection, view);
@@ -265,9 +276,15 @@ int main(int argc, char* args[])
         // Swap the preexisting buffer to the one just drawn
         SDL_GL_SwapWindow(window);
 
-
     }
 
     SDL_Quit();
+
+    //free(window);
+    //free(screenSurface);
+
+    //_CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_DEBUG);
+    //_CrtDumpMemoryLeaks();
+
     return 0;
 }

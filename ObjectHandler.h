@@ -20,6 +20,9 @@ namespace EngineCore
 		unsigned int modelID;
 		int textureID;
 
+		float previousRotation = 0.0f;
+		glm::vec3 previousRotationAxis = glm::vec3(0.0f, 0.0f, 0.0f);
+
 	public:
 		ObjectHandler();
 		~ObjectHandler();

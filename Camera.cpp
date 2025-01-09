@@ -13,7 +13,7 @@
     // processes input received from any keyboard-like input system. Accepts input parameter in the form of camera defined ENUM (to abstract it from windowing systems)
     void Camera::ProcessKeyboard(Camera_Movement direction, float deltaTime)
     {
-        std::cout << "Detected Key Press" << std::endl;
+        //std::cout << "Detected Key Press" << std::endl;
         float velocity = MovementSpeed * deltaTime;
         if (direction == FORWARD)
             Position += Front * velocity;
@@ -25,7 +25,7 @@
             Position += Right * velocity;
     }
 
-    // processes input received from a mouse input system. Expects the offset value in both the x and y direction.
+    // Processes input received from a mouse input system. Expects the offset value in both the x and y direction.
     void Camera::ProcessMouseMovement(float xoffset, float yoffset, float deltaTime)
     {
         GLboolean constrainPitch = true;
@@ -38,10 +38,7 @@
         Yaw += xoffset;
         Pitch += yoffset;
 
-        //Yaw += xoffset * MouseSensitivity * deltaTime;
-        //Pitch -= yoffset * MouseSensitivity * deltaTime;
-
-        // make sure that when pitch is out of bounds, screen doesn't get flipped
+        // Makes sure that when pitch is out of bounds, screen doesn't get flipped
         if (constrainPitch)
         {
             if (Pitch > 89.0f)
@@ -50,11 +47,10 @@
                 Pitch = -89.0f;
         }
 
-        // update Front, Right and Up Vectors using the updated Euler angles
+        // Update Front, Right and Up Vectors
         updateCameraVectors();
     }
 
-    // processes input received from a mouse scroll-wheel event. Only requires input on the vertical wheel-axis
     void Camera::ProcessMouseScroll(float yoffset)
     {
         Zoom -= (float)yoffset;

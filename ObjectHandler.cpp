@@ -8,32 +8,26 @@ namespace EngineCore
 
 	ObjectHandler::~ObjectHandler() {}
 
-	/*Shader currentShader("vertex.glsl", "fragment.glsl");*/
-
 	//Not in header due to issues with linker trying to define stbi multiple times if it is.
 	std::shared_ptr<Texture> localTexture;
 
-	float previousRotation = 0.0f;
 
+	//Add Std tuple for initial rotation?
 	void ObjectHandler::CreateObject(std::string texture_FilePath, std::string model_FilePath, glm::vec3 startPos)
 	{
 		localModel = std::make_shared<Model>(model_FilePath);
 		localTexture = std::make_shared<Texture>(texture_FilePath);
 
 		modelID = localModel->getModelID();
-		std::cout << "texture ID used" << localTexture->getTextureID() << std::endl;
 		textureID = localTexture->getTextureID();
 
-		model = glm::mat4(1.0f);
-		model = glm::translate(model, startPos);
+		MoveObject(startPos);
 	}
 
 	void ObjectHandler::MoveObject(glm::vec3 newPos)
 	{
-		//model = glm::translate(model, pos);
-		// Input wanted coords, stop if wanted coords = current coords? Unsure how to stop moving :(
+
 		model = glm::mat4(1.0f);
-		//newPos.x = 1.0f;
 		// Pass in absolute coordinates (Not relative to existing position) for movement to that position
 		model = glm::translate(model, newPos);
 		
@@ -62,6 +56,11 @@ namespace EngineCore
 			model = glm::rotate(model, glm::radians(newAngle), vec3RotationAxis);
 			previousRotation = newAngle;
 		}
+
+		/*model = glm::rotate(model, glm::radians(previousRotation * -1), previousRotationAxis);
+		model = glm::rotate(model, glm::radians(newAngle), vec3RotationAxis);
+		previousRotationAxis = vec3RotationAxis;*/
+
 	}
 
 	void ObjectHandler::RenderObject(glm::mat4 projection, glm::mat4 view)
