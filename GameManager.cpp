@@ -12,18 +12,8 @@ namespace GameCore
 		ROUND_END = 4
 	};
 
-	// A vector (dynamic array) that stores a series of 1s or 0s depending if a chosen shell is live or blank
-	// The size of the vector will vary from 2 - 5 depending on the randomly chosen number of shells for that round.
-	std::vector<int> loadedShells;
-
-	GameManager::GameManager(std::array<std::weak_ptr<EngineCore::ObjectHandler>, 15> gameObjectArray)
+	GameManager::GameManager(std::array<std::weak_ptr<EngineCore::ObjectHandler>, 21> gameObjectArray)
 	{
-		//set up listeners for various events from core here
-
-		//Pass in game object array so I can move the gameobjects during play
-
-		//GameState currentGameState = INIT;
-
 		gameObjects = gameObjectArray;
 
 		baseIncorrectChance = 1;
@@ -32,8 +22,6 @@ namespace GameCore
 		enemyHealth = 3;
 
 		InitRound();
-		
-		
 	}
 
 	GameManager::~GameManager() {}
@@ -41,8 +29,11 @@ namespace GameCore
 	void GameManager::InitRound()
 	{
 		currentGameState = ROUND_INIT;
-		
 		std::cout << "Game Init Round." << std::endl;
+
+		// Move the shotguns out of the way so the player can see the shells
+		gameObjects[14].lock()->MoveObject(glm::vec3(0.0f, -2.70f, 1.0f));
+		gameObjects[13].lock()->MoveObject(glm::vec3(0.0f, -2.70f, -2.0f));
 
 		// Get total number of shells in this round
 		totalShells = GenerateRandomNumber(2, 5);
@@ -57,19 +48,17 @@ namespace GameCore
 				// The first 5 objects in the array are live shells 
 				// Translate deals in absolute positioning, not relative
 				// The x value, corresponding to rightwards from the camera, has to be tweaked every loop for the shell offset position
-				gameObjects[i].lock()->MoveObject(glm::vec3((-0.57f + (i * 0.37)), -1.10f, -2.3f));
+				gameObjects[i].lock()->MoveObject(glm::vec3((-0.67f + (i * 0.37)), -1.10f, -2.3f));
 			}
 			else 
 			{
 				// 5 is added to i, as the first 5 objects are live shells. 
 				// If this else statement is run, it means there are no more live shells needed.
-				gameObjects[i + 5].lock()->MoveObject(glm::vec3((-0.57f + (i * 0.37)), -1.10f, -2.3f));
+				gameObjects[i + 5].lock()->MoveObject(glm::vec3((-0.67f + (i * 0.37)), -1.10f, -2.3f));
 			}
 		}
 
 		std::cout << "Total Shells: " << totalShells << " and Live Shells: " << liveShells << std::endl;
-
-		/*HandlePlayerTurn();*/
 
 		currentGameState = ROUND_START;
 	}
@@ -92,16 +81,16 @@ namespace GameCore
 
 		currentGameState = ROUND_PLAYER_TURN;
 
-		// Move the player shotgun into place to signify visually that it's their turn
-		gameObjects[14].lock()->MoveObject(glm::vec3(1.0f, -0.70f, 1.0f));
+		// Move the shotguns into place to signify the start of the round
+		gameObjects[14].lock()->MoveObject(glm::vec3(0.0f, -0.70f, 1.0f));
+		gameObjects[13].lock()->MoveObject(glm::vec3(0.0f, -0.70f, -2.0f));
 	}
 
 	void GameManager::HandlePlayerTurn(char playerChoice)
 	{
-		// Get the player Shotgun and move it into view
 
 		bool currentShellLive = false;
-		//This will return a number within the range of the total shell count for this round
+		// This will return a number within the range of the total shell count for this round
 		int currentShellDecision = GenerateRandomNumber(1, totalShells);
 		// If the picked number is less that or equal to the number of live shells, it is a live shell in the chamber. If not, it is a blank
 		if (currentShellDecision <= liveShells) { currentShellLive = true; }
@@ -144,16 +133,7 @@ namespace GameCore
 			break;
 		}
 
-		// Removes the player shotgun from view
-		gameObjects[14].lock()->MoveObject(glm::vec3(0.0f, -0.70f, 1.0f));
-
 		TurnEnd(currentGameState);
-
-		// If the current game state is still the players turn, don't handle an enemy turn
-		/*if (currentGameState != ROUND_PLAYER_TURN) {
-			HandleEnemyTurn();
-		}*/
-		
 	}
 
 	void GameManager::HandleEnemyTurn()
@@ -183,7 +163,7 @@ namespace GameCore
 			else if (randomGuessCalc >= (chanceToGuessRandom / 3) * 2) { enemyChoice = 'r'; }
 			else { enemyChoice = 's'; }
 		}
-		else if (randomGuessCalc >= chanceOfLive)
+		else if (randomGuessCalc <= chanceOfLive)
 		{
 			//Goes here if the choice is based on the percentage calc, and the percentage chosen is over the chance of it being live
 			enemyChoice = 'l';
@@ -191,6 +171,7 @@ namespace GameCore
 		else if (randomGuessCalc >= 20) { enemyChoice = 'r'; }
 		else { enemyChoice = 's'; }
 		
+		std::cout << "random Guess calc value: " << randomGuessCalc << "  enemy choice: " << enemyChoice << std::endl;
 
 		switch (enemyChoice)
 		{
@@ -232,11 +213,41 @@ namespace GameCore
 	{
 		std::cout << "player health: " << playerHealth << "  enemy health: " << enemyHealth << "\n" << std::endl;
 
+		//Moves the health pips on the board around to show health to the player
+		switch (playerHealth)
+		{
+		case 2:
+			gameObjects[15].lock()->MoveObject(glm::vec3(-0.98f, -2.16f, -2.3f));
+			break;
+		case 1:
+			gameObjects[16].lock()->MoveObject(glm::vec3(-0.98f, -2.16f, -2.49f));
+			break;
+		case 0:
+			gameObjects[17].lock()->MoveObject(glm::vec3(-0.98f, -2.16f, -2.68f));
+			break;
+		}
+		switch (enemyHealth)
+		{
+		case 2:
+			gameObjects[18].lock()->MoveObject(glm::vec3(1.08f, -2.16f, -2.3f));
+			break;
+		case 1:
+			gameObjects[19].lock()->MoveObject(glm::vec3(1.08f, -2.16f, -2.49f));
+			break;
+		case 0:
+			gameObjects[20].lock()->MoveObject(glm::vec3(1.08f, -2.16f, -2.68f));
+			break;
+		}
+
 		// If the enemy or Player run out of health
 		if (playerHealth == 0 || enemyHealth == 0)
 		{
+			bool playerWin;
+			if (playerHealth == 0) { playerWin = false; }
+			else { playerWin = true; }
+
 			currentGameState = ROUND_END;
-			GameEnd();
+			GameEnd(playerWin);
 			return;
 		}
 
@@ -250,19 +261,20 @@ namespace GameCore
 			return;
 		}
 
-		// Only have to check for enemy turn, as if it's the player turn, the engine will automatically call the relevant function
+		// Only have to call enemy turn, as if it's the player turn, the engine will automatically call the relevant function
 		if (currentGameState == ROUND_ENEMY_TURN)
 		{
 			HandleEnemyTurn();
 		}
 	}
 
-	void GameManager::GameEnd()
+	void GameManager::GameEnd(bool playerWin)
 	{
-		std::cout << "GAME IS OVAH" << std::endl;
+		std::cout << "GAME OVER" << std::endl;
+
+		if (playerWin) { std::cout << "Player Win" << std::endl; }
+		else { std::cout << "Player Lose" << std::endl; }
 	}
-
-
 
 	int GameManager::GenerateRandomNumber(int rangeMax, int rangeMin)
 	{
@@ -275,14 +287,6 @@ namespace GameCore
 
 		return distr(gen);
 	}
-
-	// Attempted use of enum passed in, but namespace caused issues
-	//void GameManager::setCurrentKeypress(int keyValue)
-	//{
-	//	// Cast int to Keyvalue enum for use in player input checking
-	//	recentKeyValue = static_cast<Keyvalue>(keyValue);
-	//	std::cout << "input got: " << keyValue << std::endl;
-	//}
 
 	int GameManager::getGameState()
 	{

@@ -58,7 +58,7 @@ int main(int argc, char* args[])
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
 
-	SDL_Window* window = SDL_CreateWindow("SDL2 Workshop", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCR_WIDTH, SCR_HEIGHT, SDL_WINDOW_SHOWN | SDL_WINDOW_OPENGL);
+	SDL_Window* window = SDL_CreateWindow("SDL2 Workshop", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCR_WIDTH, SCR_HEIGHT, SDL_WINDOW_SHOWN | SDL_WINDOW_OPENGL); //THIS LINE CAUSES A LEAK
     SDL_Surface* screenSurface;
     SDL_GLContext context;
 
@@ -66,6 +66,8 @@ int main(int argc, char* args[])
     SDL_UpdateWindowSurface(window);
     context = SDL_GL_CreateContext(window);
     SDL_GL_MakeCurrent(window, context);
+
+    
 
     glewInit();
     glViewport(0, 0, 900, 700);
@@ -89,14 +91,23 @@ int main(int argc, char* args[])
     std::shared_ptr<EngineCore::ObjectHandler> Shotgun1 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> Shotgun2 = std::make_shared<EngineCore::ObjectHandler>();
 
-    std::shared_ptr<EngineCore::ObjectHandler> objectHandler3 = std::make_shared<EngineCore::ObjectHandler>();
-    std::shared_ptr<EngineCore::ObjectHandler> objectHandler4 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> table = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> shellStorage = std::make_shared<EngineCore::ObjectHandler>();
+
+    std::shared_ptr<EngineCore::ObjectHandler> lifepip_Player1 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> lifepip_Player2 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> lifepip_Player3 = std::make_shared<EngineCore::ObjectHandler>();
+
+    std::shared_ptr<EngineCore::ObjectHandler> lifepip_Enemy1 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> lifepip_Enemy2 = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> lifepip_Enemy3 = std::make_shared<EngineCore::ObjectHandler>();
 
     //Array used as this will not change size during runtime
-    std::array<std::weak_ptr<EngineCore::ObjectHandler>, 15> gameObjects = { LiveShell1, LiveShell2, LiveShell3, LiveShell4, LiveShell5,
+    std::array<std::weak_ptr<EngineCore::ObjectHandler>, 21> gameObjects = { LiveShell1, LiveShell2, LiveShell3, LiveShell4, LiveShell5,
                                                                              BlankShell1, BlankShell2, BlankShell3, BlankShell4, BlankShell5,
-                                                                             objectHandler3, objectHandler4, EnemyMask, Shotgun1, Shotgun2 };
-
+                                                                             table, shellStorage, EnemyMask, Shotgun1, Shotgun2, 
+                                                                             lifepip_Player1, lifepip_Player2, lifepip_Player3,
+                                                                             lifepip_Enemy1, lifepip_Enemy2, lifepip_Enemy3 };
 
     std::shared_ptr<EngineCore::ObjectHandler> compassObj1 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> compassObj2 = std::make_shared<EngineCore::ObjectHandler>();
@@ -104,26 +115,34 @@ int main(int argc, char* args[])
 
     // Create object with a texture string file path, an object string file path, starting position and starting rotation
     // Camera is facing -z, with +x on the right                                                                        //Right, Up, Forward
-    BlankShell1->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(-0.57f, -2.10f, -2.3f));
-    BlankShell2->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(-0.2f, -2.10f, -2.3f));
-    BlankShell3->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(0.17f, -2.10f, -2.3f));
-    BlankShell4->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(0.54f, -2.10f, -2.3f));
-    BlankShell5->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell.obj", glm::vec3(0.91f, -2.10f, -2.3f));
+    BlankShell1->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell2.obj", glm::vec3(-0.57f, -2.10f, -2.3f));
+    BlankShell2->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell2.obj", glm::vec3(-0.2f, -2.10f, -2.3f));
+    BlankShell3->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell2.obj", glm::vec3(0.17f, -2.10f, -2.3f));
+    BlankShell4->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell2.obj", glm::vec3(0.54f, -2.10f, -2.3f));
+    BlankShell5->CreateObject("External Files/textures/BoxUV_Blank.png", "External Files/models/Shell2.obj", glm::vec3(0.91f, -2.10f, -2.3f));
 
-    LiveShell1->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(-0.57f, -2.10f, -2.3f));
-    LiveShell2->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(-0.2f, -2.10f, -2.3f));
-    LiveShell3->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(0.17f, -2.10f, -2.3f));
-    LiveShell4->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(0.54f, -2.10f, -2.3f));
-    LiveShell5->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell.obj", glm::vec3(0.91f, -2.10f, -2.3f));
+    LiveShell1->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell2.obj", glm::vec3(-0.57f, -2.10f, -2.3f));
+    LiveShell2->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell2.obj", glm::vec3(-0.2f, -2.10f, -2.3f));
+    LiveShell3->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell2.obj", glm::vec3(0.17f, -2.10f, -2.3f));
+    LiveShell4->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell2.obj", glm::vec3(0.54f, -2.10f, -2.3f));
+    LiveShell5->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell2.obj", glm::vec3(0.91f, -2.10f, -2.3f));
 
     EnemyMask->CreateObject("External Files/textures/BoxUV_ScaryFace.png", "External Files/models/Mask.obj", glm::vec3(-0.41f, -0.30f, -2.0f));
 
     Shotgun1->CreateObject("External Files/textures/BoxUV_Shotgun2.png", "External Files/models/Shotgun2.obj", glm::vec3(0.0f, -2.70f, -2.0f));
-    Shotgun2->CreateObject("External Files/textures/BoxUV_Shotgun2.png", "External Files/models/Shotgun2.obj", glm::vec3(0.0f, -2.70f, 1.0f));
+    Shotgun2->CreateObject("External Files/textures/BoxUV_Shotgun2.png", "External Files/models/Shotgun.obj", glm::vec3(0.0f, -2.70f, 1.0f));
 
-    objectHandler3->CreateObject("External Files/textures/BoxUV_Table.png", "External Files/models/BuckshotDemake_Table2.obj", glm::vec3(-1.39f, -3.0f, -4.0f));
-    objectHandler4->CreateObject("External Files/textures/BoxUV_ShellStorage.png", "External Files/models/BuckshotDemake_ShellStorage.obj", glm::vec3(-1.01f, -1.15f, -2.8f));
+    table->CreateObject("External Files/textures/BoxUV_Table.png", "External Files/models/BuckshotDemake_Table2.obj", glm::vec3(-1.39f, -3.0f, -4.0f));
+    shellStorage->CreateObject("External Files/textures/BoxUV_ShellStorage2.png", "External Files/models/ShellStorage.obj", glm::vec3(-1.11f, -1.15f, -2.8f));
     
+    lifepip_Player1->CreateObject("External Files/textures/BoxUV_Lifepip.png", "External Files/models/LifePip.obj", glm::vec3(-0.98f, -1.16f, -2.3f));
+    lifepip_Player2->CreateObject("External Files/textures/BoxUV_Lifepip.png", "External Files/models/LifePip.obj", glm::vec3(-0.98f, -1.16f, -2.49f));
+    lifepip_Player3->CreateObject("External Files/textures/BoxUV_Lifepip.png", "External Files/models/LifePip.obj", glm::vec3(-0.98f, -1.16f, -2.68f));
+
+    lifepip_Enemy1->CreateObject("External Files/textures/BoxUV_LifepipEnemy.png", "External Files/models/LifePip.obj", glm::vec3(1.08f, -1.16f, -2.3f));
+    lifepip_Enemy2->CreateObject("External Files/textures/BoxUV_LifepipEnemy.png", "External Files/models/LifePip.obj", glm::vec3(1.08f, -1.16f, -2.49f));
+    lifepip_Enemy3->CreateObject("External Files/textures/BoxUV_LifepipEnemy.png", "External Files/models/LifePip.obj", glm::vec3(1.08f, -1.16f, -2.68f));
+
     // Used to orient myself whilst testing 
     compassObj1->CreateObject("External Files/textures/DirectionTest_Centre.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, 4.0f));
     compassObj2->CreateObject("External Files/textures/DirectionTest_North.png", "External Files/models/CompassBlock.obj", glm::vec3(1.0f, 0.0f, 4.0f));
@@ -247,23 +266,12 @@ int main(int argc, char* args[])
 
         for (int i = 0; i < gameObjects.size(); i++)
         {
-            // If the object is a shell, it will need to be rotated 180
-            // There are 10 shells, and i starts at 0, so the last shell will be at position 9
-            if (i < 10)
-            {
-                gameObjects[i].lock()->RotateObject(180.0f, 'y');
-            }
-            else if (i == gameObjects.size() - 1)
-            {
-                //One of the shotguns (the last one in the array) needs to be rotated 180 for the players 'use'
-                gameObjects[i].lock()->RotateObject(180.0f, 'y');
-            }
             gameObjects[i].lock()->RenderObject(projection, view);
         }
 
-        objectHandler3->RenderObject(projection, view);
+        table->RenderObject(projection, view);
 
-        objectHandler4->RenderObject(projection, view);
+        shellStorage->RenderObject(projection, view);
 
         EnemyMask->RotateObject(180.0f, 'y');
         EnemyMask->RenderObject(projection, view);
@@ -283,8 +291,10 @@ int main(int argc, char* args[])
     //free(window);
     //free(screenSurface);
 
-    //_CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_DEBUG);
-    //_CrtDumpMemoryLeaks();
+    //_CrtMemDumpAllObjectsSince(NULL);
+
+    _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_DEBUG);
+    _CrtDumpMemoryLeaks();
 
     return 0;
 }

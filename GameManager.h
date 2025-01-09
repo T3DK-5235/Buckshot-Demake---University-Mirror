@@ -29,10 +29,10 @@ namespace GameCore
 		enum GameState currentGameState;
 		// 1 = round start
 
-		std::array<std::weak_ptr<EngineCore::ObjectHandler>, 15> gameObjects;
+		std::array<std::weak_ptr<EngineCore::ObjectHandler>, 21> gameObjects;
 
 	public:
-		GameManager(std::array<std::weak_ptr<EngineCore::ObjectHandler>, 15> gameObjects);
+		GameManager(std::array<std::weak_ptr<EngineCore::ObjectHandler>, 21> gameObjects);
 
 		~GameManager();
 
@@ -48,7 +48,7 @@ namespace GameCore
 
 		void TurnEnd(GameState currentGameState);
 
-		void GameEnd();
+		void GameEnd(bool playerWin);
 
 		//void setCurrentKeypress(int);
 
