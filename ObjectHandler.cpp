@@ -54,26 +54,58 @@ namespace EngineCore
 
 	}
 
-	void ObjectHandler::RenderObject(glm::mat4 projection, glm::mat4 view)
+	void ObjectHandler::RenderObject(glm::mat4 projection, glm::mat4 view, bool lightEmitter)
 	{
-
-		Shader currentShader("vertex.glsl", "fragment.glsl");
+		// Default Shader
+		// Shader currentShader("vertex.glsl", "fragment.glsl");
 		
-		currentShader.use();
+		// If this object recieves light but does not emit it.
+		if (lightEmitter == false)
+		{
+			Shader currentShader("lighting_vs.glsl", "lighting_fs.glsl");
+			//Shader currentShader("vertex.glsl", "fragment.glsl");
+			currentShader.use();
 
-		currentShader.setInt("texture", 0);
-		currentShader.setMat4("projection", projection);
-		currentShader.setMat4("view", view);
+			// Send the tweaked values to the shader
+			currentShader.setInt("texture", 0);
 
-		// Rotate each successive model by 20f times the number of loops
-		float angle = 1.0f * 0;
-		model = glm::rotate(model, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
+			currentShader.setVec3("objectColor", 1.0f, 0.5f, 0.31f);
+			currentShader.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
+			currentShader.setVec3("lightPos", glm::vec3(0.0f, 0.0f, 0.0f));
+			currentShader.setVec3("viewPos", viewPos);
 
-		// Send the tweaked model values to the shader
-		currentShader.setMat4("model", model);
+			currentShader.setMat4("projection", projection);
+			currentShader.setMat4("view", view);
+			currentShader.setMat4("model", model);
 
-		currentShader.Render(modelID, textureID);
-		glUseProgram(0);
+			currentShader.Render(modelID, textureID);
+
+			glUseProgram(0);
+		}
+		else 
+		{
+			Shader currentShader("lightsource_vs.glsl", "lightsource_fs.glsl");
+
+			currentShader.use();
+
+			// Send the tweaked values to the shader
+			currentShader.setInt("texture", 0);
+
+			currentShader.setMat4("projection", projection);
+			currentShader.setMat4("view", view);
+			currentShader.setMat4("model", model);
+
+			currentShader.Render(modelID, textureID);
+
+			glUseProgram(0);
+		}
 		
+		
+		
+	}
+
+	void ObjectHandler::UpdateCameraPosition(glm::vec3 cameraPosition)
+	{
+		viewPos = cameraPosition;
 	}
 }

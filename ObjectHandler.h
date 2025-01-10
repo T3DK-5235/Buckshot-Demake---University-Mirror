@@ -22,6 +22,7 @@ namespace EngineCore
 
 		float previousRotation = 0.0f;
 		glm::vec3 previousRotationAxis = glm::vec3(0.0f, 0.0f, 0.0f);
+		glm::vec3 viewPos = glm::vec3(0.0f, 0.0f, 0.0f);
 
 	public:
 		ObjectHandler();
@@ -33,7 +34,9 @@ namespace EngineCore
 
 		void RotateObject(float newAngle, char rotationAxis);
 
-		void RenderObject(glm::mat4 projection, glm::mat4 view);
+		void RenderObject(glm::mat4 projection, glm::mat4 view, bool lightEmitter);
+
+		void UpdateCameraPosition(glm::vec3 cameraPosition);
 
 	};
 }

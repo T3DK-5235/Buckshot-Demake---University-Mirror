@@ -86,7 +86,7 @@ int main(int argc, char* args[])
     std::shared_ptr<EngineCore::ObjectHandler> LiveShell4 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> LiveShell5 = std::make_shared<EngineCore::ObjectHandler>();
 
-    std::shared_ptr<EngineCore::ObjectHandler> EnemyMask = std::make_shared<EngineCore::ObjectHandler>();
+    std::shared_ptr<EngineCore::ObjectHandler> enemyMask = std::make_shared<EngineCore::ObjectHandler>();
 
     std::shared_ptr<EngineCore::ObjectHandler> Shotgun1 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> Shotgun2 = std::make_shared<EngineCore::ObjectHandler>();
@@ -105,13 +105,15 @@ int main(int argc, char* args[])
     //Array used as this will not change size during runtime
     std::array<std::weak_ptr<EngineCore::ObjectHandler>, 21> gameObjects = { LiveShell1, LiveShell2, LiveShell3, LiveShell4, LiveShell5,
                                                                              BlankShell1, BlankShell2, BlankShell3, BlankShell4, BlankShell5,
-                                                                             table, shellStorage, EnemyMask, Shotgun1, Shotgun2, 
+                                                                             table, shellStorage, enemyMask, Shotgun1, Shotgun2, 
                                                                              lifepip_Player1, lifepip_Player2, lifepip_Player3,
                                                                              lifepip_Enemy1, lifepip_Enemy2, lifepip_Enemy3 };
 
     std::shared_ptr<EngineCore::ObjectHandler> compassObj1 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> compassObj2 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> compassObj3 = std::make_shared<EngineCore::ObjectHandler>();
+
+    std::shared_ptr<EngineCore::ObjectHandler> light = std::make_shared<EngineCore::ObjectHandler>();
 
     // Create object with a texture string file path, an object string file path, starting position and starting rotation
     // Camera is facing -z, with +x on the right                                                                        //Right, Up, Forward
@@ -127,7 +129,7 @@ int main(int argc, char* args[])
     LiveShell4->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell2.obj", glm::vec3(0.54f, -2.10f, -2.3f));
     LiveShell5->CreateObject("External Files/textures/BoxUV_Live.png", "External Files/models/Shell2.obj", glm::vec3(0.91f, -2.10f, -2.3f));
 
-    EnemyMask->CreateObject("External Files/textures/BoxUV_ScaryFace.png", "External Files/models/Mask.obj", glm::vec3(-0.41f, -0.30f, -2.0f));
+    enemyMask->CreateObject("External Files/textures/BoxUV_ScaryFace.png", "External Files/models/Mask.obj", glm::vec3(-0.41f, -0.30f, -2.0f));
 
     Shotgun1->CreateObject("External Files/textures/BoxUV_Shotgun2.png", "External Files/models/Shotgun2.obj", glm::vec3(0.0f, -2.70f, -2.0f));
     Shotgun2->CreateObject("External Files/textures/BoxUV_Shotgun2.png", "External Files/models/Shotgun.obj", glm::vec3(0.0f, -2.70f, 1.0f));
@@ -147,6 +149,8 @@ int main(int argc, char* args[])
     compassObj1->CreateObject("External Files/textures/DirectionTest_Centre.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, 4.0f));
     compassObj2->CreateObject("External Files/textures/DirectionTest_North.png", "External Files/models/CompassBlock.obj", glm::vec3(1.0f, 0.0f, 4.0f));
     compassObj3->CreateObject("External Files/textures/DirectionTest_East.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 0.0f, 3.0f));
+
+    light->CreateObject("External Files/textures/DirectionTest_Centre.png", "External Files/models/CompassBlock.obj", glm::vec3(0.0f, 1.5f, -1.0f));
 
     // Creates the gamemanager class then passes the weak pointers to it, this way it can change positions of objects for this (EngineCore) class to respond to
     std::shared_ptr<GameCore::GameManager> gameManager = std::make_shared<GameCore::GameManager>(gameObjects);
@@ -256,6 +260,9 @@ int main(int argc, char* args[])
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+
+        
+
         // Primarily handles camera FOV and scene depth
         glm::mat4 projection = glm::perspective(glm::radians(camera.Zoom), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
 
@@ -266,20 +273,23 @@ int main(int argc, char* args[])
 
         for (int i = 0; i < gameObjects.size(); i++)
         {
-            gameObjects[i].lock()->RenderObject(projection, view);
+            gameObjects[i].lock()->UpdateCameraPosition(camera.Position);
+            gameObjects[i].lock()->RenderObject(projection, view, false);
         }
 
-        table->RenderObject(projection, view);
+        table->RenderObject(projection, view, false);
 
-        shellStorage->RenderObject(projection, view);
+        shellStorage->RenderObject(projection, view, false);
 
-        EnemyMask->RotateObject(180.0f, 'y');
-        EnemyMask->RenderObject(projection, view);
+        enemyMask->RotateObject(180.0f, 'y');
+        enemyMask->RenderObject(projection, view, false);
 
         // Blocks used for spatial direction whilst in the game testing
-        compassObj1->RenderObject(projection, view);
-        compassObj2->RenderObject(projection, view);
-        compassObj3->RenderObject(projection, view);
+        compassObj1->RenderObject(projection, view, false);
+        compassObj2->RenderObject(projection, view, false);
+        compassObj3->RenderObject(projection, view, false);
+
+        light->RenderObject(projection, view, true);
 
         // Swap the preexisting buffer to the one just drawn
         SDL_GL_SwapWindow(window);
@@ -290,6 +300,9 @@ int main(int argc, char* args[])
 
     //free(window);
     //free(screenSurface);
+
+    SDL_GL_DeleteContext(screenSurface);
+    SDL_DestroyWindow(window);
 
     //_CrtMemDumpAllObjectsSince(NULL);
 
