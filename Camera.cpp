@@ -12,16 +12,17 @@ namespace EngineCore
     // processes input received from any keyboard-like input system. Accepts input parameter in the form of camera defined ENUM (to abstract it from windowing systems)
     void Camera::ProcessKeyboard(Camera_Movement direction, float deltaTime)
     {
-        //std::cout << "Detected Key Press" << std::endl;
-        float velocity = MovementSpeed * deltaTime;
-        if (direction == FORWARD)
-            Position += Front * velocity;
-        if (direction == BACKWARD)
-            Position -= Front * velocity;
-        if (direction == LEFT)
-            Position -= Right * velocity;
-        if (direction == RIGHT)
-            Position += Right * velocity;
+        if (direction == DECOUPLE) { freeFlight = true;  }
+
+        if (freeFlight == true)
+        {
+            float velocity = MovementSpeed * deltaTime;
+            if (direction == FORWARD) { Position += Front * velocity; }
+            if (direction == BACKWARD) { Position -= Front * velocity; }
+            if (direction == LEFT) { Position -= Right * velocity; }
+            if (direction == RIGHT) { Position += Right * velocity; }
+                 
+        }
     }
 
     // Processes input received from a mouse input system. Expects the offset value in both the x and y direction.
@@ -32,15 +33,26 @@ namespace EngineCore
 
         Yaw += xoffset;
         Pitch += yoffset;
+        
+        // During normal gameplay
+        if (freeFlight == false) 
+        {
+            // Stops the player from looking too far down or up and revealing things they shouldn't see.
+            if (Pitch > 2.0f) { Pitch = 2.0f; }
+            if (Pitch < -10.0f) { Pitch = -10.0f; }
 
-        // Stops the player from looking too far down or up and revealing things they shouldn't see.
-        if (Pitch > 2.0f) { Pitch = 2.0f; }
-        if (Pitch < -10.0f) { Pitch = -10.0f; }
-
-        // Does the same for sideways camera movment
-        // Values used are large, as the camera is rotated 180 degrees
-        if (Yaw > 290.0f) { Yaw = 290.0f; }
-        if (Yaw < 250.0f) { Yaw = 250.0f; }
+            // Does the same for sideways camera movment
+            // Values used are large, as the camera is rotated 180 degrees
+            if (Yaw > 290.0f) { Yaw = 290.0f; }
+            if (Yaw < 250.0f) { Yaw = 250.0f; }
+        }
+        else
+        {
+            // Still have to constrain pitch when in free flight to prevent camera inversion when mouse moves too far
+            if (Pitch > 89.0f) { Pitch = 89.0f; }
+            if (Pitch < -89.0f) { Pitch = -89.0f; }
+        }
+        
 
         // Update front, right and upwards vectors
         updateCameraVectors();

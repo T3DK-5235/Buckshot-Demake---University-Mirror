@@ -6,11 +6,13 @@
 #include <iostream>
 
 // Defines several possible options for camera movement. Used as abstraction to stay away from window-system specific input methods
+// Decouple is used here to enter free flying camera movement
 enum Camera_Movement {
     FORWARD,
     BACKWARD,
     LEFT,
-    RIGHT
+    RIGHT,
+    DECOUPLE
 };
 
 // Default camera values
@@ -25,19 +27,23 @@ namespace EngineCore
     class Camera
     {
     public:
-        // camera Attributes
+        // Camera position axis
         glm::vec3 Position;
         glm::vec3 Front;
         glm::vec3 Up;
         glm::vec3 Right;
         glm::vec3 WorldUp;
-        // euler Angles
+        
+        // Euler Angles
         float Yaw;
         float Pitch;
-        // camera options
+
+        // Additional Options
         float MovementSpeed;
         float MouseSensitivity;
         float Zoom;
+
+        bool freeFlight;
 
         //Constructors in header due to numerous errors regarding initialization if they aren't 
         Camera(glm::vec3 position = glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f), float yaw = YAW, float pitch = PITCH) : Front(glm::vec3(0.0f, 0.0f, -1.0f)), MovementSpeed(SPEED), MouseSensitivity(SENSITIVITY), Zoom(ZOOM)
@@ -46,6 +52,9 @@ namespace EngineCore
             WorldUp = up;
             Yaw = yaw;
             Pitch = pitch;
+
+            freeFlight = false;
+
             updateCameraVectors();
         }
 

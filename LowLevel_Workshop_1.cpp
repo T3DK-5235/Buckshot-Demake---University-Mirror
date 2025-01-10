@@ -172,6 +172,8 @@ int main(int argc, char* args[])
         if (keystate[SDL_SCANCODE_A]) { camera.ProcessKeyboard(LEFT, deltaTime); }
         if (keystate[SDL_SCANCODE_D]) { camera.ProcessKeyboard(RIGHT, deltaTime); }
 
+        if (keystate[SDL_SCANCODE_1]) { camera.ProcessKeyboard(DECOUPLE, deltaTime); }
+
         if (keystate[SDL_SCANCODE_RETURN]) 
         { 
             // ROUND_START
