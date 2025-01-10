@@ -24,6 +24,9 @@ namespace EngineCore
 		glm::vec3 previousRotationAxis = glm::vec3(0.0f, 0.0f, 0.0f);
 		glm::vec3 viewPos = glm::vec3(0.0f, 0.0f, 0.0f);
 
+		std::shared_ptr<Shader> lightrecievingShader;
+		std::shared_ptr<Shader> lightsourceShader;
+
 	public:
 		ObjectHandler();
 		~ObjectHandler();

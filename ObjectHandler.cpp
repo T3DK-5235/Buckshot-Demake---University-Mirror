@@ -17,6 +17,10 @@ namespace EngineCore
 		modelID = localModel->getModelID();
 		textureID = localTexture->getTextureID();
 
+		// Constructs both shaders to give objects the potential to switch between the two shaders
+		lightrecievingShader = std::make_shared<Shader>("lighting_vs.glsl", "lighting_fs.glsl");
+		lightsourceShader = std::make_shared<Shader>("lightsource_vs.glsl", "lightsource_fs.glsl");
+
 		MoveObject(startPos);
 	}
 
@@ -62,40 +66,41 @@ namespace EngineCore
 		// If this object recieves light but does not emit it.
 		if (lightEmitter == false)
 		{
-			Shader currentShader("lighting_vs.glsl", "lighting_fs.glsl");
-			//Shader currentShader("vertex.glsl", "fragment.glsl");
-			currentShader.use();
+			//Shader currentShader("lighting_vs.glsl", "lighting_fs.glsl");
+
+			lightrecievingShader->use();
 
 			// Send the tweaked values to the shader
-			currentShader.setInt("texture", 0);
+			lightrecievingShader->setInt("texture", 0);
 
-			currentShader.setVec3("objectColor", 1.0f, 0.5f, 0.31f);
-			currentShader.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
-			currentShader.setVec3("lightPos", glm::vec3(0.0f, 0.0f, 0.0f));
-			currentShader.setVec3("viewPos", viewPos);
+			lightrecievingShader->setVec3("objectColor", 1.0f, 0.5f, 0.31f);
+			lightrecievingShader->setVec3("lightColor", 1.0f, 1.0f, 1.0f);
+			lightrecievingShader->setVec3("lightPos", glm::vec3(0.0f, 0.0f, 0.0f));
+			lightrecievingShader->setVec3("viewPos", viewPos);
 
-			currentShader.setMat4("projection", projection);
-			currentShader.setMat4("view", view);
-			currentShader.setMat4("model", model);
+			lightrecievingShader->setMat4("projection", projection);
+			lightrecievingShader->setMat4("view", view);
+			lightrecievingShader->setMat4("model", model);
 
-			currentShader.Render(modelID, textureID);
+			lightrecievingShader->Render(modelID, textureID);
 
 			glUseProgram(0);
 		}
 		else 
 		{
-			Shader currentShader("lightsource_vs.glsl", "lightsource_fs.glsl");
+			// This shader is solely used for lighting elements in the scene
+			//Shader currentShader("lightsource_vs.glsl", "lightsource_fs.glsl");
 
-			currentShader.use();
+			lightsourceShader->use();
 
 			// Send the tweaked values to the shader
-			currentShader.setInt("texture", 0);
+			lightsourceShader->setInt("texture", 0);
 
-			currentShader.setMat4("projection", projection);
-			currentShader.setMat4("view", view);
-			currentShader.setMat4("model", model);
+			lightsourceShader->setMat4("projection", projection);
+			lightsourceShader->setMat4("view", view);
+			lightsourceShader->setMat4("model", model);
 
-			currentShader.Render(modelID, textureID);
+			lightsourceShader->Render(modelID, textureID);
 
 			glUseProgram(0);
 		}

@@ -51,7 +51,7 @@ namespace EngineCore
         glCompileShader(fragment);
         checkCompileErrors(fragment, "FRAGMENT");
 
-        // Constructing the shader program
+        //// Constructing the shader program
         ID = glCreateProgram();
         glAttachShader(ID, vertex);
         glAttachShader(ID, fragment);

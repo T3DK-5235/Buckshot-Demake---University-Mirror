@@ -199,13 +199,8 @@ int main(int argc, char* args[])
         if (keystate[SDL_SCANCODE_ESCAPE]) { break; }
 
         SDL_Event e;
-
         while (SDL_PollEvent(&e))
         {
-            if (e.type == SDL_QUIT)
-            {
-                quit = true;
-            }
 
             if (e.type == SDL_MOUSEMOTION)
             {

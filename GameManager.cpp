@@ -69,10 +69,7 @@ namespace GameCore
 		// On player clicking enter, move all shells back down to signify round start
 		for (int i = 0; i < totalShells; i++)
 		{
-			if (i < liveShells)
-			{
-				gameObjects[i].lock()->MoveObject(glm::vec3((-0.57f + (i * 0.37)), -2.10f, -2.3f));
-			}
+			if (i < liveShells) { gameObjects[i].lock()->MoveObject(glm::vec3((-0.57f + (i * 0.37)), -2.10f, -2.3f)); }
 			else
 			{
 				gameObjects[i + 5].lock()->MoveObject(glm::vec3((-0.57f + (i * 0.37)), -2.10f, -2.3f));
