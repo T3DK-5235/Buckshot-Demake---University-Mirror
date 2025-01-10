@@ -51,7 +51,8 @@ namespace GameCore
 		// Get total number of shells in this round
 		totalShells = GenerateRandomNumber(2, 5);
 		// Get the number of the total shells that are live
-		liveShells = GenerateRandomNumber(0, totalShells);
+		// Going from a minimum of 1 shell, to a max of the total number -1 prevents there being a round of just 1 type shell
+		liveShells = GenerateRandomNumber(1, totalShells - 1);
 
 		for (int i = 0; i < totalShells; i++)
 		{
