@@ -1,8 +1,11 @@
 
 
 Licensing and Credits:
-   Many of the libraries have credits and licenses within though there are exceptions:
-   - The audio code library has been provided by Anjuman Shaheen.
+   The libraries have credits and licenses within, or in README's in the same folder.
 
    Audio itself
-   - Shotgun rack is "677662__zekybomb__rack-12-guage-shotgun" by "zekybomb" from freesound.org
+   - Shotgun rack is "rack 12-guage shotgun.mp3 by zekybomb -- https://freesound.org/s/677662/ -- License: Creative Commons 0"
+   - Shotgun fire is "Shotgun Fire by hyperix6 -- https://freesound.org/s/660299/ -- License: Creative Commons 0" (Converted to mp3)
+   - Shotgun fire blank is "Click.wav by kwahmah_02 -- https://freesound.org/s/256116/ -- License: Creative Commons 0" (Converted to mp3)
+
+   

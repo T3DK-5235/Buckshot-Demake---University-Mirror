@@ -23,6 +23,13 @@ namespace GameCore
 		playerHealth = 3;
 		enemyHealth = 3;
 
+		// Initializes the audio library here as it is only needed in the GameManager class
+		Mix_Init(MIX_INIT_MP3);
+		if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 1, 1024) < 0) { std::cout << "SDL_mixer could not initialize: " << Mix_GetError() << std::endl; }
+
+		// Sets a base volume for the sound effects
+		Mix_VolumeMusic(1);
+
 		// Start the game
 		InitRound();
 	}
@@ -31,17 +38,6 @@ namespace GameCore
 
 	void GameManager::InitRound()
 	{
-		Mix_Init(MIX_INIT_MP3);
-		if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 1, 1024) < 0)
-			printf("SDL_mixer could not initialize!", Mix_GetError());
-
-
-		const char* filepath = "External Files/sounds/677662__zekybomb__rack-12-guage-shotgun.mp3";
-		Mix_Music* sound = Mix_LoadMUS(filepath);
-		std::cout << "music error: " << Mix_GetError() << std::endl;
-
-		Mix_VolumeMusic(1);
-		Mix_PlayMusic(sound, 1);
 
 		// Enums are used to track the progress of the game, allowing player events at certain points and not at others
 		currentGameState = ROUND_INIT;
@@ -111,10 +107,22 @@ namespace GameCore
 
 		std::cout << "chosen round shell is live: " << currentShellLive << std::endl;
 		
+		// Loads the required sound effects into variables
+		Mix_Music* rack_sound = Mix_LoadMUS(rack_filepath);
+		Mix_Music* fireLive_sound = Mix_LoadMUS(fireLive_filepath);
+		Mix_Music* fireBlank_sound = Mix_LoadMUS(fireBlank_filepath);
+
 		switch(playerChoice)
 		{
 		case 's':
 			std::cout << "rack" << std::endl;
+			// Adjust the volume based on the chosen sound
+			Mix_VolumeMusic(1);
+			Mix_PlayMusic(rack_sound, 1);
+
+			// Pauses the program to let the sound play
+			SDL_Delay(1000);
+
 			// Racking just removes the current shell from the chamber
 			if (currentShellLive == true) { liveShells--; }
 			totalShells--;
@@ -123,8 +131,22 @@ namespace GameCore
 			break;
 		case 'l':
 			std::cout << "shoot enemy" << std::endl;
+
 			// If the enemy is shot with a live shell, decrement their health, if not, do nothing
-			if (currentShellLive == true) { enemyHealth--; }
+			if (currentShellLive == true) 
+			{ 
+				Mix_VolumeMusic(1);
+				Mix_PlayMusic(fireLive_sound, 1);
+				enemyHealth--; 
+			} 
+			else 
+			{
+				Mix_VolumeMusic(1);
+				Mix_PlayMusic(fireBlank_sound, 1);
+				
+			}
+			SDL_Delay(1000);
+
 			totalShells--;
 
 			currentGameState = ROUND_ENEMY_TURN;
@@ -134,14 +156,19 @@ namespace GameCore
 
 			if (currentShellLive == true)
 			{
+				Mix_VolumeMusic(1);
+				Mix_PlayMusic(fireLive_sound, 1);
 				playerHealth--;
 				currentGameState = ROUND_ENEMY_TURN;
 			}
 			else 
 			{
+				Mix_VolumeMusic(1);
+				Mix_PlayMusic(fireBlank_sound, 1);
 				// If the player shoots themselves with a blank, they get another turn
 				currentGameState = ROUND_PLAYER_TURN;
 			}
+			SDL_Delay(1000);
 
 			totalShells--;
 			break;

@@ -24,10 +24,11 @@ namespace GameCore
 
 		int baseIncorrectChance;
 
-		//enum Keyvalue recentKeyValue;
-
 		enum GameState currentGameState;
-		// 1 = round start
+
+		const char* rack_filepath = "External Files/sounds/677662__zekybomb__rack-12-guage-shotgun.mp3";
+		const char* fireLive_filepath = "External Files/sounds/660299__hyperix6__shotgun-fire.mp3";
+		const char* fireBlank_filepath = "External Files/sounds/256116__kwahmah_02__click.mp3";
 
 		std::array<std::weak_ptr<EngineCore::ObjectHandler>, 21> gameObjects;
 
