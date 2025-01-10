@@ -2,7 +2,17 @@
 
 namespace EngineCore
 {
-	ObjectHandler::ObjectHandler() {}
+	ObjectHandler::ObjectHandler() 
+	{
+		glm::mat4 model = glm::mat4(1.0f);
+
+		unsigned int modelID = 0;
+		int textureID = 0;
+
+		previousRotation = 0.0f;
+		previousRotationAxis = glm::vec3(0.0f, 0.0f, 0.0f);
+		viewPos = glm::vec3(0.0f, 0.0f, 0.0f);
+	}
 
 	ObjectHandler::~ObjectHandler() {}
 

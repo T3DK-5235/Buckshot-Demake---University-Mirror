@@ -133,11 +133,12 @@ namespace GameCore
 		case 'l':
 			std::cout << "shoot enemy" << std::endl;
 
-			// If the enemy is shot with a live shell, decrement their health, if not, do nothing
+			// If the enemy is shot with a live shell, decrement their health and the number of live shells left, if not, do nothing
 			if (currentShellLive == true) 
 			{ 
 				Mix_VolumeMusic(1);
 				Mix_PlayMusic(fireLive_sound, 1);
+				liveShells--;
 				enemyHealth--; 
 			} 
 			else 
@@ -158,6 +159,7 @@ namespace GameCore
 			{
 				Mix_VolumeMusic(1);
 				Mix_PlayMusic(fireLive_sound, 1);
+				liveShells--;
 				playerHealth--;
 				currentGameState = ROUND_ENEMY_TURN;
 			}
@@ -242,6 +244,7 @@ namespace GameCore
 			{
 				Mix_VolumeMusic(1);
 				Mix_PlayMusic(fireLive_sound, 1);
+				liveShells--;
 				playerHealth--; 
 			}
 			else
@@ -262,6 +265,7 @@ namespace GameCore
 			{
 				Mix_VolumeMusic(1);
 				Mix_PlayMusic(fireLive_sound, 1);
+				liveShells--;
 				enemyHealth--;
 				currentGameState = ROUND_PLAYER_TURN;
 			}

@@ -8,6 +8,7 @@ namespace EngineCore
 	{
 		size_t vertices;
 		GLuint modelID;
+
 	public:
 		Model(std::string filePath);
 

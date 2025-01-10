@@ -45,7 +45,7 @@ namespace EngineCore
 
         bool freeFlight;
 
-        //Constructors in header due to numerous errors regarding initialization if they aren't 
+        //Constructor in header due to numerous errors regarding initialization if it isn't 
         Camera(glm::vec3 position = glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3 up = glm::vec3(0.0f, 1.0f, 0.0f)) : Front(glm::vec3(0.0f, 0.0f, -1.0f)), MovementSpeed(SPEED), MouseSensitivity(SENSITIVITY), Zoom(ZOOM)
         {
             Position = position;

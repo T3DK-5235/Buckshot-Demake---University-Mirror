@@ -7,30 +7,25 @@ namespace EngineCore
 
         std::string vertexCode;
         std::string fragmentCode;
+
         std::ifstream vShaderFile;
         std::ifstream fShaderFile;
-        // Ensure ifstream objects can throw exceptions if shader code has issues.
-        vShaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
-        fShaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
-        try
-        {
-            vShaderFile.open(vertexPath);
-            fShaderFile.open(fragmentPath);
-            std::stringstream vShaderStream, fShaderStream;
 
-            vShaderStream << vShaderFile.rdbuf();
-            fShaderStream << fShaderFile.rdbuf();
+        std::stringstream vShaderStream;
+        std::stringstream fShaderStream;
 
-            vShaderFile.close();
-            fShaderFile.close();
-            // Convert code from shaders into strings
-            vertexCode = vShaderStream.str();
-            fragmentCode = fShaderStream.str();
-        }
-        catch (std::ifstream::failure& e)
-        {
-            std::cout << "ERROR::SHADER::FILE_NOT_SUCCESSFULLY_READ: " << e.what() << std::endl;
-        }
+        vShaderFile.open(vertexPath);
+        // Read the contents of the shader code file into the shader stream
+        vShaderStream << vShaderFile.rdbuf();
+        vShaderFile.close();
+
+        fShaderFile.open(fragmentPath);
+        fShaderStream << fShaderFile.rdbuf();
+        fShaderFile.close();
+
+        // Convert code from shaders into strings
+        vertexCode = vShaderStream.str();
+        fragmentCode = fShaderStream.str();
 
         const char* vShaderCode = vertexCode.c_str();
         const char* fShaderCode = fragmentCode.c_str();
@@ -49,7 +44,9 @@ namespace EngineCore
         glShaderSource(fragment, 1, &fShaderCode, NULL);
         glCompileShader(fragment);
 
-        //// Constructing the shader program
+        // Constructing the shader program
+        // Attaching the fragment and vertex shader to the shader
+        // Linking the shader to the shader program
         ID = glCreateProgram();
         glAttachShader(ID, vertex);
         glAttachShader(ID, fragment);
@@ -72,7 +69,6 @@ namespace EngineCore
         glBindVertexArray(modelID);
 
         glBindTexture(GL_TEXTURE_2D, textureID);
-
         glDrawArrays(GL_TRIANGLES, 0, 36);
     }
 }

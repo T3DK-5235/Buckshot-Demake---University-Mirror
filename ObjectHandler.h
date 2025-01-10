@@ -20,9 +20,9 @@ namespace EngineCore
 		unsigned int modelID;
 		int textureID;
 
-		float previousRotation = 0.0f;
-		glm::vec3 previousRotationAxis = glm::vec3(0.0f, 0.0f, 0.0f);
-		glm::vec3 viewPos = glm::vec3(0.0f, 0.0f, 0.0f);
+		float previousRotation;
+		glm::vec3 previousRotationAxis;
+		glm::vec3 viewPos;
 
 		std::shared_ptr<Shader> lightrecievingShader;
 		std::shared_ptr<Shader> lightsourceShader;
