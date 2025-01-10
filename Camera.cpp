@@ -12,7 +12,7 @@ namespace EngineCore
     // processes input received from any keyboard-like input system. Accepts input parameter in the form of camera defined ENUM (to abstract it from windowing systems)
     void Camera::ProcessKeyboard(Camera_Movement direction, float deltaTime)
     {
-        if (direction == DECOUPLE) { freeFlight = true;  }
+        if (direction == DECOUPLE) { freeFlight = true; }
 
         if (freeFlight == true)
         {
@@ -56,14 +56,6 @@ namespace EngineCore
 
         // Update front, right and upwards vectors
         updateCameraVectors();
-    }
-
-    // Currently unused due to perspective based object positioning being ruined if it is.
-    void Camera::ProcessMouseScroll(float yoffset)
-    {
-        Zoom -= (float)yoffset;
-        if (Zoom < 1.0f) { Zoom = 1.0f; }
-        if (Zoom > 45.0f) { Zoom = 45.0f; }
     }
 
     // calculates the front vector from the Camera's (updated) Euler Angles

@@ -34,8 +34,10 @@ const unsigned int SCR_WIDTH = 900;
 const unsigned int SCR_HEIGHT = 700;
 
 EngineCore::Camera camera(glm::vec3(0.0f, 0.0f, 3.0f));
+
 float lastX = SCR_WIDTH / 2.0f;
 float lastY = SCR_HEIGHT / 2.0f;
+
 bool firstMouse = true;
 
 float deltaTime = 0.0f;	// Time between current frame and last frame
@@ -196,7 +198,6 @@ int main(int argc, char* args[])
             if (e.type == SDL_MOUSEMOTION)
             {
                 // Allows smooth camera motion when moving the mouse around the scene
-
                 float xpos = static_cast<float>(e.motion.xrel);
                 float ypos = static_cast<float>(e.motion.yrel);
                 if (firstMouse)

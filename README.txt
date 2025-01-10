@@ -1,4 +1,8 @@
-
+Github Repos
+   Initial Repo: https://github.falmouth.ac.uk/JS313750/LowLevelLearning
+	- Additional git structures used: Branches, Cherrypicking commits
+   New Repo (Created due to full project rewrite): https://github.falmouth.ac.uk/JS313750/Buckshot-Demake
+	- Additional git structures used: Branches 
 
 Licensing and Credits:
    The libraries have credits and licenses within, or in README's in the same folder.
