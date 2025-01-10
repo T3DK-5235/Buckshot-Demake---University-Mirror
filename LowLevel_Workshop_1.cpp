@@ -101,7 +101,8 @@ int main(int argc, char* args[])
     std::shared_ptr<EngineCore::ObjectHandler> lifepip_Enemy2 = std::make_shared<EngineCore::ObjectHandler>();
     std::shared_ptr<EngineCore::ObjectHandler> lifepip_Enemy3 = std::make_shared<EngineCore::ObjectHandler>();
 
-    //Array used as this will not change size during runtime
+    // Array used as this will not change size during runtime
+    // This array of weak pointers can then be passed into the game itself, and kept memory safe
     std::array<std::weak_ptr<EngineCore::ObjectHandler>, 21> gameObjects = { LiveShell1, LiveShell2, LiveShell3, LiveShell4, LiveShell5,
                                                                              BlankShell1, BlankShell2, BlankShell3, BlankShell4, BlankShell5,
                                                                              table, shellStorage, enemyMask, Shotgun1, Shotgun2, 
@@ -248,18 +249,20 @@ int main(int argc, char* args[])
 
         // Lock is used to prevent the value of the weak pointer from changing whilst in use. 
 
+        enemyMask->RotateObject(180.0f, 'y');
+
         for (int i = 0; i < gameObjects.size(); i++)
         {
             gameObjects[i].lock()->UpdateCameraPosition(camera.Position);
             gameObjects[i].lock()->RenderObject(projection, view, false);
         }
 
-        table->RenderObject(projection, view, false);
+        //table->RenderObject(projection, view, false);
 
-        shellStorage->RenderObject(projection, view, false);
+        //shellStorage->RenderObject(projection, view, false);
 
-        enemyMask->RotateObject(180.0f, 'y');
-        enemyMask->RenderObject(projection, view, false);
+        
+        //enemyMask->RenderObject(projection, view, false);
 
         // Blocks used for spatial direction whilst in the game testing
         compassObj1->RenderObject(projection, view, false);
