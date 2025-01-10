@@ -43,10 +43,9 @@ float lastFrame = 0.0f;
 
 int main(int argc, char* args[])
 {
-  
 
 	// Initialise SDL
-	if (SDL_Init(SDL_INIT_VIDEO) < 0)
+	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0)
 	{
 		std::cout << "SDL could not initialise. SDL_Error: " << SDL_GetError();
 	}
@@ -66,8 +65,6 @@ int main(int argc, char* args[])
     SDL_UpdateWindowSurface(window);
     context = SDL_GL_CreateContext(window);
     SDL_GL_MakeCurrent(window, context);
-
-    
 
     glewInit();
     glViewport(0, 0, 900, 700);
@@ -158,8 +155,6 @@ int main(int argc, char* args[])
     bool quit = false;
     float currentFrame = SDL_GetPerformanceCounter();
 
-    
-
     while (quit == false)
     {
         SDL_SetRelativeMouseMode(SDL_TRUE);
@@ -180,19 +175,13 @@ int main(int argc, char* args[])
         if (keystate[SDL_SCANCODE_RETURN]) 
         { 
             // ROUND_START
-            if (gameManager->getGameState() == 1)
-            {
-                gameManager->StartRound();
-            }
+            if (gameManager->getGameState() == 1) { gameManager->StartRound(); }
         }
 
-        if (keystate[SDL_SCANCODE_SPACE]) {
-
+        if (keystate[SDL_SCANCODE_SPACE]) 
+        {
             // ROUND_PLAYER_TURN
-            if (gameManager->getGameState() == 2)
-            {
-                gameManager->HandlePlayerTurn('s');
-            }
+            if (gameManager->getGameState() == 2) { gameManager->HandlePlayerTurn('s'); }
         }
 
         // If escape is pressed, exit the while loop and end the program
@@ -231,23 +220,13 @@ int main(int argc, char* args[])
                 // Mouse clicks are all under e.button, so have to button.button to get the specific mouse button clicked.
                 if (e.button.button == SDL_BUTTON_LEFT)
                 {
-
-                    std::cout << "left mouse click and the current state is: " << gameManager->getGameState() << std::endl;
-
                     // ROUND_PLAYER_TURN
-                    if (gameManager->getGameState() == 2)
-                    {
-                        gameManager->HandlePlayerTurn('l');
-                    }
+                    if (gameManager->getGameState() == 2) { gameManager->HandlePlayerTurn('l'); }
                 }
                 if (e.button.button == SDL_BUTTON_RIGHT)
                 {
-
                     // ROUND_PLAYER_TURN
-                    if (gameManager->getGameState() == 2)
-                    {
-                        gameManager->HandlePlayerTurn('r');
-                    }
+                    if (gameManager->getGameState() == 2) { gameManager->HandlePlayerTurn('r'); }
                 }
             }
         }

@@ -1,4 +1,5 @@
 #include "GameManager.h"
+#include "SDL/SDL_Mixer.h"
 
 #include <random>
 
@@ -14,13 +15,15 @@ namespace GameCore
 
 	GameManager::GameManager(std::array<std::weak_ptr<EngineCore::ObjectHandler>, 21> gameObjectArray)
 	{
+		// Store the passed in list of gameobjects constructed in main 
 		gameObjects = gameObjectArray;
 
+		// Initialise some basic values
 		baseIncorrectChance = 1;
-
 		playerHealth = 3;
 		enemyHealth = 3;
 
+		// Start the game
 		InitRound();
 	}
 
@@ -28,8 +31,22 @@ namespace GameCore
 
 	void GameManager::InitRound()
 	{
+		Mix_Init(MIX_INIT_MP3);
+		if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 1, 1024) < 0)
+			printf("SDL_mixer could not initialize!", Mix_GetError());
+
+
+		const char* filepath = "External Files/sounds/677662__zekybomb__rack-12-guage-shotgun.mp3";
+		Mix_Music* sound = Mix_LoadMUS(filepath);
+		std::cout << "music error: " << Mix_GetError() << std::endl;
+
+		Mix_VolumeMusic(1);
+		Mix_PlayMusic(sound, 1);
+
+		// Enums are used to track the progress of the game, allowing player events at certain points and not at others
 		currentGameState = ROUND_INIT;
 		std::cout << "Game Init Round." << std::endl;
+		
 
 		// Move the shotguns out of the way so the player can see the shells
 		gameObjects[14].lock()->MoveObject(glm::vec3(0.0f, -2.70f, 1.0f));
