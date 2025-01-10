@@ -27,20 +27,20 @@ namespace EngineCore
     // Processes input received from a mouse input system. Expects the offset value in both the x and y direction.
     void Camera::ProcessMouseMovement(float xoffset, float yoffset, float deltaTime)
     {
-        GLboolean constrainPitch = true;
-
         xoffset *= MouseSensitivity;
         yoffset *= (MouseSensitivity * -1);
 
         Yaw += xoffset;
         Pitch += yoffset;
 
-        // Makes sure that when pitch is out of bounds, screen doesn't get flipped
-        if (constrainPitch)
-        {
-            if (Pitch > 89.0f) { Pitch = 89.0f; }
-            if (Pitch < -89.0f) { Pitch = -89.0f; }
-        }
+        // Stops the player from looking too far down or up and revealing things they shouldn't see.
+        if (Pitch > 2.0f) { Pitch = 2.0f; }
+        if (Pitch < -10.0f) { Pitch = -10.0f; }
+
+        // Does the same for sideways camera movment
+        // Values used are large, as the camera is rotated 180 degrees
+        if (Yaw > 290.0f) { Yaw = 290.0f; }
+        if (Yaw < 250.0f) { Yaw = 250.0f; }
 
         // Update front, right and upwards vectors
         updateCameraVectors();
