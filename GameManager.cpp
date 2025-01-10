@@ -106,7 +106,7 @@ namespace GameCore
 		if (currentShellDecision <= liveShells) { currentShellLive = true; }
 
 		std::cout << "chosen round shell is live: " << currentShellLive << std::endl;
-		
+
 		// Loads the required sound effects into variables
 		Mix_Music* rack_sound = Mix_LoadMUS(rack_filepath);
 		Mix_Music* fireLive_sound = Mix_LoadMUS(fireLive_filepath);
@@ -143,7 +143,6 @@ namespace GameCore
 			{
 				Mix_VolumeMusic(1);
 				Mix_PlayMusic(fireBlank_sound, 1);
-				
 			}
 			SDL_Delay(1000);
 
@@ -174,6 +173,11 @@ namespace GameCore
 			break;
 		}
 
+		// Free the music to prevent memory leaks
+		Mix_FreeMusic(rack_sound);
+		Mix_FreeMusic(fireLive_sound);
+		Mix_FreeMusic(fireBlank_sound);
+
 		TurnEnd(currentGameState);
 	}
 
@@ -187,6 +191,10 @@ namespace GameCore
 		if (currentShellDecision <= liveShells) { currentShellLive = true; }
 
 		std::cout << "chosen round shell is live: " << currentShellLive << std::endl;
+
+		Mix_Music* rack_sound = Mix_LoadMUS(rack_filepath);
+		Mix_Music* fireLive_sound = Mix_LoadMUS(fireLive_filepath);
+		Mix_Music* fireBlank_sound = Mix_LoadMUS(fireBlank_filepath);
 
 		// The enemy first calculates the chance of a live shell
 		// Leaving this value as is, would make the enemy pretty accurate, as it knows the shell count and probabilities each turn, which the player may forget
@@ -221,11 +229,27 @@ namespace GameCore
 			if (currentShellLive == true) { liveShells--; }
 			totalShells--;
 
+			Mix_VolumeMusic(1);
+			Mix_PlayMusic(rack_sound, 1);
+			SDL_Delay(1000);
+
 			currentGameState = ROUND_PLAYER_TURN;
 			break;
 		case 'l':
 			std::cout << "Enemy shoot player" << std::endl;
-			if (currentShellLive == true) { playerHealth--; }
+			if (currentShellLive == true) 
+			{
+				Mix_VolumeMusic(1);
+				Mix_PlayMusic(fireLive_sound, 1);
+				playerHealth--; 
+			}
+			else
+			{
+				Mix_VolumeMusic(1);
+				Mix_PlayMusic(fireBlank_sound, 1);
+			}
+			SDL_Delay(1000);
+
 			totalShells--;
 
 			currentGameState = ROUND_PLAYER_TURN;
@@ -235,17 +259,26 @@ namespace GameCore
 
 			if (currentShellLive == true)
 			{
+				Mix_VolumeMusic(1);
+				Mix_PlayMusic(fireLive_sound, 1);
 				enemyHealth--;
 				currentGameState = ROUND_PLAYER_TURN;
 			}
 			else
 			{
+				Mix_VolumeMusic(1);
+				Mix_PlayMusic(fireBlank_sound, 1);
 				currentGameState = ROUND_ENEMY_TURN;
 			}
+			SDL_Delay(1000);
 
 			totalShells--;
 			break;
 		}
+
+		Mix_FreeMusic(rack_sound);
+		Mix_FreeMusic(fireLive_sound);
+		Mix_FreeMusic(fireBlank_sound);
 
 		TurnEnd(currentGameState);
 	}
@@ -313,8 +346,21 @@ namespace GameCore
 	{
 		std::cout << "GAME OVER" << std::endl;
 
-		if (playerWin) { std::cout << "Player Win" << std::endl; }
-		else { std::cout << "Player Lose" << std::endl; }
+		Mix_Music* win_sound = Mix_LoadMUS(win_filepath);
+		Mix_Music* lose_sound = Mix_LoadMUS(loss_filepath);
+
+		if (playerWin) 
+		{ 
+			std::cout << "Player Win" << std::endl;
+			Mix_VolumeMusic(2);
+			Mix_PlayMusic(win_sound, 2);
+		}
+		else 
+		{ 
+			std::cout << "Player Lose" << std::endl; 
+			Mix_VolumeMusic(2);
+			Mix_PlayMusic(lose_sound, 1);
+		}
 	}
 
 	int GameManager::GenerateRandomNumber(int rangeMax, int rangeMin)
